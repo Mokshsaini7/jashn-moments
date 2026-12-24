@@ -2589,7 +2589,89 @@
         }
       }
 
-    </style>
+    
+      /* JASHN MOMENTS — warm brown, golden yellow, ivory & black palette */
+      :root {
+        --cream: #efe3cf;
+        --caramel: #d6ad55;
+        --brown: #79543a;
+        --espresso: #211914;
+        --ivory: #fbf9f4;
+        --beige: #e9dcc8;
+        --bg: #fbf9f4;
+        --surface: #fffefa;
+        --text: #211c17;
+        --muted: #786f64;
+        --line: rgba(48, 36, 25, .14);
+        --shadow: 0 22px 65px rgba(43, 31, 20, .10);
+        --accent: #b8862f;
+        --accent-soft: #f3ead8;
+      }
+      [data-theme="dark"] {
+        --bg: #141210;
+        --surface: #201c18;
+        --text: #f7f2e9;
+        --muted: #b8aa98;
+        --line: rgba(244, 232, 211, .14);
+        --shadow: 0 24px 75px rgba(0,0,0,.4);
+        --cream: #30271d;
+        --beige: #3b3024;
+        --accent: #e0b85c;
+        --accent-soft: #30271d;
+        --caramel: #e0b85c;
+        --brown: #c49a62;
+        --espresso: #100e0c;
+      }
+      .announcement { background:#17130f; color:#f8f1e5; }
+      .nav { border-color:var(--line); }
+      .monogram { color:var(--brown); border-color:var(--caramel); background:var(--accent-soft); }
+      .nav-links a:hover,.nav-links a.active { color:var(--accent); }
+      .btn { background:#211914; border-color:#211914; color:#fffaf0; }
+      .btn:hover { background:#9a6b2f; border-color:#9a6b2f; }
+      .btn-outline { background:transparent; color:var(--text); border-color:var(--caramel); }
+      .btn-outline:hover { background:var(--espresso); border-color:var(--espresso); color:#fffaf0; }
+      .hero { background-image:linear-gradient(90deg,rgba(24,17,11,.78),rgba(24,17,11,.42) 52%,rgba(24,17,11,.12)),url("assets/images/wedding_3.jpg"); }
+      .hero:before { background:linear-gradient(90deg,rgba(24,17,11,.68),rgba(24,17,11,.30) 58%,rgba(24,17,11,.06)); }
+      .eyebrow,.text-link,.info-row strong,.faq-q span { color:var(--accent); }
+      .hero .eyebrow { color:#f0cc7a; }
+      .stats { background:linear-gradient(110deg,#17130f,#493522); }
+      .stat strong,.process-card b { color:#e3bb62; }
+      .filter.active,.filter:hover { background:#302319; border-color:#302319; color:#fffaf0; }
+      .process-card { border-top-color:var(--caramel); }
+      .quote { background:#eee2cc; color:#302319; }
+      [data-theme="dark"] .quote { background:#2a231b; color:#f7f0e4; }
+      .package.featured { border-color:var(--caramel); }
+      .package.featured:before { background:#a8792e; color:#fffaf0; }
+      .package .price { color:var(--brown); }
+      .page-hero { background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.78),transparent 62%),#efe3cf; color:#302319; }
+      .page-hero .eyebrow { color:#9a6b2f; }
+      .page-hero p { color:#6e5c49; }
+      [data-theme="dark"] .page-hero { background:radial-gradient(ellipse at 50% 0%,rgba(214,173,85,.10),transparent 62%),#30271d; color:var(--text); }
+      [data-theme="dark"] .page-hero p { color:var(--muted); }
+      .field input:focus,.field select:focus,.field textarea:focus { border-color:var(--caramel); box-shadow:0 0 0 3px rgba(214,173,85,.15); }
+      .notice { background:rgba(214,173,85,.14); border-left-color:var(--caramel); }
+      .footer { background:#17130f; color:#f4ead9; }
+      .footer h3 { color:#fffaf0; }
+      .footer p,.footer a { color:#c9bca9; }
+      .footer a:hover { color:#e2bb64; }
+      .footer-bottom { border-top-color:#514332; color:#b9a990; }
+      .admin-side { background:#211914; }
+      .admin-side button { color:#eadcc5; }
+      .backtop,.toast { background:#211914; color:#fffaf0; }
+      .toast { border-left-color:var(--caramel); }
+      ::selection { background:#e3c779; color:#211914; }
+      a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline-color:var(--caramel); }
+      [data-theme="dark"] .btn { background:#e0b85c; border-color:#e0b85c; color:#1b1712; }
+      [data-theme="dark"] .btn:hover { background:#f0cc7a; border-color:#f0cc7a; }
+      [data-theme="dark"] .btn-outline { background:transparent; color:var(--text); border-color:#806b4d; }
+      [data-theme="dark"] .btn-outline:hover { background:#e0b85c; border-color:#e0b85c; color:#1b1712; }
+      [data-theme="dark"] .filter.active,[data-theme="dark"] .filter:hover { background:#e0b85c; border-color:#e0b85c; color:#1b1712; }
+      [data-theme="dark"] .package .price { color:#e0b85c; }
+      [data-theme="dark"] .monogram { color:#e0b85c; }
+      @media (prefers-reduced-motion: reduce) {
+        *,*::before,*::after { scroll-behavior:auto !important; }
+      }
+</style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"#organization","name":"Jashn Moments","description":"Event planning for Indian weddings, engagements, birthdays, anniversaries and other celebrations.","slogan":"Every Celebration Deserves to Be Extraordinary"},{"@type":"WebSite","@id":"#website","name":"Jashn Moments","inLanguage":"en-IN","publisher":{"@id":"#organization"}}]}</script>
   </head>
   <body>
