@@ -1,0 +1,2665 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Discover Jashn Moments, an event planning studio for Indian weddings, engagements, birthdays, anniversaries and thoughtfully curated celebrations. Share your event brief to start planning." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#4A2C1F" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Jashn Moments" />
+    <meta property="og:title" content="Jashn Moments | Indian Wedding & Event Planning" />
+    <meta property="og:description" content="Thoughtfully planned Indian weddings and celebrations, shaped around your story." />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Jashn Moments | Indian Wedding & Event Planning" />
+    <meta name="twitter:description" content="Thoughtfully planned Indian weddings and celebrations, shaped around your story." />
+    <title>Jashn Moments | Indian Wedding & Event Planning</title>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin />
+    <link rel="preload" as="image" href="assets/images/05_wedding_venue_photo.png" fetchpriority="high" />
+<link
+      rel="icon"
+      href="assets/images/02_app_icon.png"
+      type="image/png"
+    />
+    <script
+      crossorigin
+      src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"
+    ></script>
+    <script
+      crossorigin
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"
+    ></script>
+    <style>
+      :root {
+        --cream: #e8d8bd;
+        --caramel: #c79a6b;
+        --brown: #8b5e3c;
+        --espresso: #4a2c1f;
+        --ivory: #fff9f0;
+        --beige: #d8c3a5;
+        --bg: #fff9f0;
+        --surface: #fffdf9;
+        --text: #34231b;
+        --muted: #806d5d;
+        --line: rgba(74, 44, 31, 0.15);
+        --shadow: 0 18px 55px rgba(74, 44, 31, 0.11);
+      }
+      [data-theme="dark"] {
+        --bg: #17120f;
+        --surface: #241b16;
+        --text: #f5ebdd;
+        --muted: #c3ad98;
+        --line: rgba(232, 216, 189, 0.15);
+        --shadow: 0 18px 55px rgba(0, 0, 0, 0.25);
+        --cream: #3a2a20;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Poppins, sans-serif;
+        font-size: 14px;
+        line-height: 1.75;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .announcement {
+        background: var(--espresso);
+        color: #f8ead7;
+        text-align: center;
+        padding: 7px 12px;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: color-mix(in srgb, var(--bg) 92%, transparent);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        max-width: 1240px;
+        margin: auto;
+        padding: 14px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .monogram {
+        width: 39px;
+        height: 39px;
+        border: 1px solid var(--caramel);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font: 600 20px "Cormorant Garamond";
+        color: var(--brown);
+      }
+      .brand-name {
+        font: 600 25px "Cormorant Garamond";
+        letter-spacing: 0.5px;
+        line-height: 1;
+      }
+      .brand-name small {
+        display: block;
+        font: 9px Poppins;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+      }
+      .nav-links a {
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--muted);
+        transition: 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--caramel);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .icon-btn,
+      .menu-btn {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--text);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        font-size: 16px;
+      }
+      .menu-btn {
+        display: none;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border: 1px solid var(--espresso);
+        background: var(--espresso);
+        color: #fff8ed;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-size: 10px;
+        font-weight: 500;
+        transition: 0.25s;
+      }
+      .btn:hover {
+        background: var(--caramel);
+        border-color: var(--caramel);
+        transform: translateY(-2px);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--caramel);
+      }
+      .btn-outline:hover {
+        color: #fff;
+      }
+      .btn-small {
+        padding: 9px 14px;
+        font-size: 9px;
+      }
+      .hero {
+        min-height: 660px;
+        position: relative;
+        display: flex;
+        align-items: center;
+        color: #fff;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(27, 17, 12, 0.76),
+            rgba(27, 17, 12, 0.22)
+          ),
+          url(assets/images/05_wedding_venue_photo.png)
+            center/cover;
+      }
+      .hero-content {
+        max-width: 1240px;
+        width: 100%;
+        padding: 90px 7%;
+        margin: auto;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--caramel);
+        font-weight: 600;
+      }
+      .hero h1 {
+        font: 500 clamp(48px, 7vw, 88px)/0.98 "Cormorant Garamond";
+        max-width: 760px;
+        margin: 20px 0;
+      }
+      .hero p {
+        max-width: 510px;
+        color: #f3e8dc;
+        font-size: 14px;
+        font-weight: 300;
+      }
+      .hero .btn {
+        margin: 22px 10px 0 0;
+      }
+      .hero-note {
+        position: absolute;
+        right: 5%;
+        bottom: 34px;
+        font: italic 17px "Cormorant Garamond";
+        color: #f4e3d0;
+      }
+      .section {
+        max-width: 1240px;
+        margin: auto;
+        padding: 92px 5%;
+      }
+      .section-head {
+        text-align: center;
+        max-width: 690px;
+        margin: 0 auto 42px;
+      }
+      .section-head h2,
+      .page-hero h1 {
+        font: 500 clamp(38px, 5vw, 58px)/1.05 "Cormorant Garamond";
+        margin: 10px 0 15px;
+      }
+      .section-head p {
+        color: var(--muted);
+      }
+      .grid {
+        display: grid;
+        gap: 22px;
+      }
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .service-card {
+        position: relative;
+        overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        transition: 0.3s;
+      }
+      .service-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow);
+      }
+      .service-card img {
+        width: 100%;
+        height: 235px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.7s;
+      }
+      .service-card:hover img {
+        transform: scale(1.045);
+      }
+      .service-copy {
+        padding: 22px;
+      }
+      .service-copy h3,
+      .package h3 {
+        font: 600 28px "Cormorant Garamond";
+        margin: 0 0 6px;
+      }
+      .service-copy p {
+        color: var(--muted);
+        font-size: 12px;
+        min-height: 60px;
+      }
+      .text-link {
+        color: var(--brown);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1.4px;
+        border-bottom: 1px solid var(--caramel);
+        padding-bottom: 4px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 65px;
+        align-items: center;
+      }
+      .split-img {
+        height: 510px;
+        object-fit: cover;
+        width: 100%;
+      }
+      .split-copy h2 {
+        font: 500 clamp(38px, 5vw, 58px)/1.03 "Cormorant Garamond";
+        margin: 14px 0;
+      }
+      .split-copy p {
+        color: var(--muted);
+      }
+      .ticks {
+        padding: 0;
+        list-style: none;
+        margin: 24px 0;
+      }
+      .ticks li {
+        padding: 7px 0;
+        color: var(--muted);
+      }
+      .ticks li:before {
+        content: "✦";
+        color: var(--caramel);
+        margin-right: 12px;
+      }
+      .stats {
+        background: var(--espresso);
+        color: #fff4e8;
+      }
+      .stats-inner {
+        max-width: 1150px;
+        margin: auto;
+        padding: 55px 5%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        text-align: center;
+      }
+      .stat strong {
+        display: block;
+        font: 500 48px "Cormorant Garamond";
+        color: var(--caramel);
+      }
+      .stat span {
+        font-size: 10px;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+      }
+      .gallery-grid {
+        columns: 3;
+        column-gap: 16px;
+      }
+      .gallery-item {
+        break-inside: avoid;
+        margin-bottom: 16px;
+        position: relative;
+        cursor: pointer;
+        overflow: hidden;
+      }
+      .gallery-item img {
+        width: 100%;
+        display: block;
+        transition: 0.5s;
+      }
+      .gallery-item:hover img {
+        transform: scale(1.04);
+      }
+      .filters {
+        display: flex;
+        gap: 9px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 0 0 30px;
+      }
+      .filter {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--muted);
+        padding: 8px 15px;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+      .filter.active,
+      .filter:hover {
+        background: var(--espresso);
+        color: #fff;
+        border-color: var(--espresso);
+      }
+      .process {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .process-card {
+        padding: 24px;
+        border-top: 1px solid var(--caramel);
+      }
+      .process-card b {
+        font: 500 42px "Cormorant Garamond";
+        color: var(--caramel);
+      }
+      .process-card h3 {
+        font: 600 25px "Cormorant Garamond";
+        margin: 8px 0;
+      }
+      .process-card p {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .quote {
+        background: var(--cream);
+        color: #4a2c1f;
+        padding: 58px 8%;
+        text-align: center;
+      }
+      .quote blockquote {
+        font: italic 32px/1.25 "Cormorant Garamond";
+        max-width: 800px;
+        margin: 15px auto;
+      }
+      .quote small {
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 9px;
+      }
+      .packages {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .package {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 28px 22px;
+      }
+      .package.featured {
+        border: 1px solid var(--caramel);
+        box-shadow: var(--shadow);
+      }
+      .package .price {
+        font: 500 25px "Cormorant Garamond";
+        color: var(--brown);
+        margin: 12px 0;
+      }
+      .package ul {
+        padding-left: 17px;
+        color: var(--muted);
+        font-size: 11px;
+        min-height: 120px;
+      }
+      .faq-list {
+        max-width: 850px;
+        margin: auto;
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--line);
+      }
+      .faq-q {
+        width: 100%;
+        background: none;
+        border: 0;
+        color: var(--text);
+        padding: 19px 0;
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        font: 500 22px "Cormorant Garamond";
+      }
+      .faq-a {
+        color: var(--muted);
+        padding: 0 0 18px;
+      }
+      .page-hero {
+        padding: 92px 5%;
+        text-align: center;
+        background: var(--cream);
+        color: #4a2c1f;
+      }
+      .page-hero p {
+        max-width: 650px;
+        margin: 0 auto;
+      }
+      .page-hero .eyebrow {
+        color: var(--brown);
+      }
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 55px;
+      }
+      .form-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 32px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .field.full {
+        grid-column: 1/-1;
+      }
+      .field label {
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--text);
+        padding: 12px 13px;
+        outline: none;
+      }
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        border-color: var(--caramel);
+      }
+      .field textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      .contact-info {
+        padding: 18px 0;
+      }
+      .contact-info h3 {
+        font: 500 32px "Cormorant Garamond";
+      }
+      .contact-info p {
+        color: var(--muted);
+      }
+      .info-row {
+        padding: 15px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .info-row strong {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--brown);
+      }
+      .notice {
+        padding: 13px 15px;
+        background: rgba(199, 154, 107, 0.15);
+        border-left: 3px solid var(--caramel);
+        font-size: 11px;
+        color: var(--muted);
+        margin: 18px 0;
+      }
+      .footer {
+        background: #211711;
+        color: #e9d8c2;
+        padding: 65px 5% 20px;
+      }
+      .footer-inner {
+        max-width: 1240px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        gap: 35px;
+      }
+      .footer h3 {
+        font: 500 26px "Cormorant Garamond";
+        margin: 0 0 15px;
+        color: #fff4e8;
+      }
+      .footer p,
+      .footer a {
+        font-size: 11px;
+        color: #c9b6a2;
+      }
+      .footer a {
+        display: block;
+        margin: 8px 0;
+      }
+      .footer a:hover {
+        color: var(--caramel);
+      }
+      .footer-bottom {
+        max-width: 1240px;
+        margin: 35px auto 0;
+        padding-top: 18px;
+        border-top: 1px solid #594435;
+        display: flex;
+        justify-content: space-between;
+        color: #b7a18b;
+        font-size: 10px;
+      }
+      .whatsapp {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 80;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #25d366;
+        color: white;
+        font-size: 25px;
+        box-shadow: 0 8px 25px #0003;
+        transition: 0.2s;
+      }
+      .whatsapp:hover {
+        transform: scale(1.08);
+      }
+      .backtop {
+        position: fixed;
+        right: 27px;
+        bottom: 90px;
+        z-index: 70;
+        border: 0;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        background: var(--espresso);
+        color: #fff;
+        display: none;
+      }
+      .toast {
+        position: fixed;
+        top: 90px;
+        right: 20px;
+        z-index: 100;
+        background: var(--espresso);
+        color: #fff;
+        padding: 14px 20px;
+        box-shadow: var(--shadow);
+        max-width: 340px;
+      }
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        background: #100b09ed;
+        z-index: 120;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+      }
+      .lightbox img {
+        max-width: 90vw;
+        max-height: 85vh;
+        object-fit: contain;
+      }
+      .lightbox button {
+        position: absolute;
+        background: none;
+        color: white;
+        border: 1px solid #ffffff66;
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+      }
+      .lightbox .close {
+        right: 25px;
+        top: 25px;
+      }
+      .lightbox .prev {
+        left: 25px;
+      }
+      .lightbox .next {
+        right: 25px;
+      }
+      .admin-shell {
+        min-height: 70vh;
+      }
+      .admin-grid {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 25px;
+      }
+      .admin-side {
+        background: var(--espresso);
+        color: #fff;
+        padding: 25px;
+      }
+      .admin-side button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 12px;
+        border: 0;
+        background: transparent;
+        color: #ead7c1;
+      }
+      .admin-main {
+        min-width: 0;
+      }
+      .metric-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 20px;
+      }
+      .metric strong {
+        display: block;
+        font: 500 35px "Cormorant Garamond";
+      }
+      .table-wrap {
+        overflow: auto;
+      }
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--surface);
+        font-size: 11px;
+      }
+      .data-table th,
+      .data-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+      }
+      .data-table th {
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .mobile-only {
+        display: none;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .center {
+        text-align: center;
+      }
+      .spacer {
+        height: 18px;
+      }
+      .legal h2 {
+        font: 600 27px "Cormorant Garamond";
+        margin: 28px 0 6px;
+      }
+      .legal p {
+        color: var(--muted);
+      }
+      .empty {
+        padding: 50px;
+        text-align: center;
+        color: var(--muted);
+      }
+      @media (max-width: 900px) {
+        .nav-links {
+          gap: 12px;
+        }
+        .nav-links a {
+          font-size: 9px;
+        }
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .packages {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .split {
+          gap: 30px;
+        }
+        .footer-inner {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .process {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 680px) {
+        .announcement {
+          font-size: 8px;
+        }
+        .nav-inner {
+          padding: 12px 5%;
+        }
+        .menu-btn {
+          display: block;
+        }
+        .nav-links {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          background: var(--bg);
+          padding: 20px 6%;
+          border-bottom: 1px solid var(--line);
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .nav-links a {
+          font-size: 11px;
+        }
+        .nav-actions .btn {
+          display: none;
+        }
+        .hero {
+          min-height: 590px;
+          background-position: 60% center;
+        }
+        .hero-content {
+          padding: 75px 7%;
+        }
+        .hero h1 {
+          font-size: 55px;
+        }
+        .hero-note {
+          display: none;
+        }
+        .section {
+          padding: 65px 6%;
+        }
+        .services-grid,
+        .split,
+        .contact-layout {
+          grid-template-columns: 1fr;
+        }
+        .split-img {
+          height: 340px;
+        }
+        .stats-inner {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 25px;
+        }
+        .gallery-grid {
+          columns: 2;
+        }
+        .packages {
+          grid-template-columns: 1fr;
+        }
+        .process {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+        }
+        .footer-bottom {
+          display: block;
+        }
+        .form-card {
+          padding: 20px;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .field.full {
+          grid-column: auto;
+        }
+        .admin-grid {
+          grid-template-columns: 1fr;
+        }
+        .admin-side {
+          display: flex;
+          overflow: auto;
+          gap: 5px;
+          padding: 10px;
+        }
+        .admin-side button {
+          white-space: nowrap;
+          width: auto;
+        }
+        .metric-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .page-hero {
+          padding: 65px 6%;
+        }
+      }
+      @media (max-width: 390px) {
+        .brand-name {
+          font-size: 22px;
+        }
+        .monogram {
+          width: 34px;
+          height: 34px;
+        }
+        .gallery-grid {
+          columns: 1;
+        }
+        .process {
+          grid-template-columns: 1fr;
+        }
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* ===== JASHN MOMENTS / VISUAL REFRESH ===== */
+      :root {
+        --cream: #f4eadf;
+        --caramel: #c59a68;
+        --brown: #7b4c3b;
+        --espresso: #321d24;
+        --ivory: #fffaf5;
+        --beige: #e8d8ca;
+        --bg: #fffaf6;
+        --surface: #fffdfb;
+        --text: #302229;
+        --muted: #82737a;
+        --line: rgba(67, 38, 47, 0.13);
+        --shadow: 0 24px 70px rgba(57, 29, 38, 0.1);
+        --accent: #a75d62;
+        --accent-soft: #f3e5e2;
+      }
+      [data-theme="dark"] {
+        --bg: #171317;
+        --surface: #211b20;
+        --text: #f6edf0;
+        --muted: #c2afb8;
+        --line: rgba(244, 225, 232, 0.13);
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.34);
+        --cream: #33252c;
+        --accent-soft: #39272e;
+      }
+      html {
+        scroll-padding-top: 90px;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        letter-spacing: 0.005em;
+      }
+      h1,
+      h2,
+      h3,
+      .brand-name,
+      .monogram,
+      .stat strong,
+      .process-card b,
+      .faq-q,
+      .legal h2,
+      .service-copy h3,
+      .package h3,
+      .contact-info h3,
+      .footer h3 {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+      .announcement {
+        background: #2b1920;
+        padding: 9px 14px;
+        font-size: 9px;
+        letter-spacing: 2.3px;
+      }
+      .nav {
+        box-shadow: 0 8px 30px rgba(40, 22, 29, 0.035);
+        transition: background 0.25s;
+      }
+      .nav-inner {
+        max-width: 1320px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+      }
+      .monogram {
+        width: 43px;
+        height: 43px;
+        border-radius: 14px 14px 14px 3px;
+        background: var(--accent-soft);
+        border: 1px solid rgba(167, 93, 98, 0.28);
+        color: var(--accent);
+        font-family: "Playfair Display", serif;
+        font-size: 21px;
+      }
+      .brand-name {
+        font-size: 25px;
+        letter-spacing: -0.6px;
+      }
+      .brand-name small {
+        font-family: "DM Sans", sans-serif;
+        font-size: 8px;
+        letter-spacing: 2.1px;
+      }
+      .nav-links a {
+        font-family: "DM Sans", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.15px;
+      }
+      .nav-links a.active {
+        color: var(--accent);
+      }
+      .btn {
+        border-radius: 3px;
+        background: #3a2029;
+        border-color: #3a2029;
+        padding: 14px 23px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 1.55px;
+        box-shadow: 0 8px 20px rgba(58, 32, 41, 0.12);
+      }
+      .btn:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        box-shadow: 0 12px 26px rgba(167, 93, 98, 0.2);
+      }
+      .btn-outline {
+        background: rgba(255, 250, 246, 0.08);
+        border-color: rgba(255, 255, 255, 0.65);
+        color: #fff;
+      }
+      .btn-outline:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .hero {
+        min-height: min(780px, calc(100svh - 92px));
+        background-position: center 44%;
+        isolation: isolate;
+      }
+      .hero:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          90deg,
+          rgba(30, 16, 22, 0.82) 0%,
+          rgba(30, 16, 22, 0.54) 48%,
+          rgba(30, 16, 22, 0.1) 100%
+        );
+      }
+      .hero-content {
+        max-width: 1320px;
+        padding: 110px 7%;
+      }
+      .eyebrow {
+        font-family: "DM Sans", sans-serif;
+        font-size: 9px;
+        letter-spacing: 3.1px;
+        color: var(--accent);
+        font-weight: 800;
+      }
+      .hero .eyebrow {
+        color: #e7c49d;
+      }
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(54px, 7.3vw, 100px);
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -2.7px;
+        max-width: 820px;
+        text-wrap: balance;
+      }
+      .hero p {
+        font-family: "DM Sans", sans-serif;
+        max-width: 530px;
+        font-size: 15px;
+        line-height: 1.9;
+        color: #f7e9e8;
+      }
+      .hero-note {
+        font-size: 18px;
+        letter-spacing: 0.3px;
+      }
+      .section {
+        max-width: 1320px;
+        padding: 108px 5.5%;
+      }
+      .section-head {
+        margin-bottom: 52px;
+      }
+      .section-head h2,
+      .page-hero h1,
+      .split-copy h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(40px, 5vw, 64px);
+        letter-spacing: -1.3px;
+        line-height: 1.12;
+      }
+      .section-head p,
+      .split-copy p {
+        font-size: 14px;
+        line-height: 1.9;
+      }
+      .grid {
+        gap: 25px;
+      }
+      .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .service-card {
+        border: 0;
+        border-radius: 5px;
+        background: var(--surface);
+        box-shadow: 0 8px 35px rgba(58, 32, 41, 0.055);
+      }
+      .service-card img {
+        height: 280px;
+        filter: saturate(0.88);
+        transition:
+          transform 0.8s,
+          filter 0.5s;
+      }
+      .service-card:hover img {
+        filter: saturate(1.04);
+      }
+      .service-copy {
+        padding: 25px 25px 28px;
+      }
+      .service-copy h3,
+      .package h3 {
+        font-size: 27px;
+        letter-spacing: -0.5px;
+      }
+      .service-copy p {
+        font-size: 12px;
+        line-height: 1.8;
+      }
+      .text-link {
+        font-family: "DM Sans", sans-serif;
+        color: var(--accent);
+        font-weight: 800;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+      }
+      .split {
+        gap: 78px;
+      }
+      .split-img {
+        height: 570px;
+        border-radius: 4px;
+        box-shadow: 20px 20px 0 var(--accent-soft);
+        object-fit: cover;
+      }
+      .split-copy h2 {
+        font-size: clamp(42px, 5vw, 64px);
+      }
+      .stats {
+        background: linear-gradient(110deg, #2b1920, #482b34);
+        position: relative;
+        overflow: hidden;
+      }
+      .stats-inner {
+        max-width: 1250px;
+        padding: 65px 5%;
+      }
+      .stat strong {
+        font-size: 55px;
+        color: #e4bd93;
+      }
+      .stat span {
+        font-family: "DM Sans", sans-serif;
+        font-weight: 700;
+        font-size: 9px;
+        letter-spacing: 1.8px;
+      }
+      .gallery-grid {
+        columns: 3;
+        column-gap: 19px;
+      }
+      .gallery-item {
+        margin-bottom: 19px;
+        border-radius: 4px;
+      }
+      .gallery-item img {
+        border-radius: 4px;
+        filter: saturate(0.9);
+        transition:
+          transform 0.7s,
+          filter 0.4s;
+      }
+      .gallery-item:hover img {
+        filter: saturate(1.08);
+      }
+      .gallery-item > div:last-child {
+        font-family: "Playfair Display", serif !important;
+        font-size: 18px !important;
+        color: var(--text);
+      }
+      .filter {
+        border-radius: 30px;
+        padding: 10px 18px;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 700;
+        font-size: 9px;
+        letter-spacing: 1.1px;
+      }
+      .filter.active,
+      .filter:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .process {
+        gap: 20px;
+      }
+      .process-card {
+        padding: 28px 25px;
+        border-top: 1px solid var(--accent);
+      }
+      .process-card b {
+        font-size: 48px;
+        color: var(--accent);
+      }
+      .process-card h3 {
+        font-size: 25px;
+      }
+      .quote {
+        background: var(--accent-soft);
+        padding: 75px 8%;
+      }
+      [data-theme="dark"] .quote {
+        background: #302329;
+        color: #f4e6e8;
+      }
+      .quote blockquote {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(26px, 3.4vw, 40px);
+        line-height: 1.35;
+      }
+      .packages {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .package {
+        border-radius: 4px;
+        padding: 30px 25px;
+        box-shadow: 0 8px 30px rgba(58, 32, 41, 0.045);
+      }
+      .package.featured {
+        position: relative;
+        border: 1px solid var(--accent);
+        transform: translateY(-8px);
+      }
+      .package.featured:before {
+        content: "MOST LOVED";
+        position: absolute;
+        top: -12px;
+        left: 22px;
+        background: var(--accent);
+        color: white;
+        padding: 5px 11px;
+        font:
+          800 8px "DM Sans",
+          sans-serif;
+        letter-spacing: 1.5px;
+      }
+      .package .price {
+        font-family: "Playfair Display", serif;
+        color: var(--accent);
+        font-size: 24px;
+      }
+      .package ul {
+        line-height: 2;
+      }
+      .page-hero {
+        padding: 112px 5% 104px;
+        background:
+          radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 255, 255, 0.75),
+            transparent 62%
+          ),
+          var(--cream);
+      }
+      [data-theme="dark"] .page-hero {
+        background:
+          radial-gradient(
+            ellipse at 50% 0%,
+            rgba(167, 93, 98, 0.12),
+            transparent 62%
+          ),
+          var(--cream);
+      }
+      .page-hero h1 {
+        margin: 16px 0;
+      }
+      .page-hero p {
+        font-size: 14px;
+        line-height: 1.9;
+        color: #6f5961;
+      }
+      [data-theme="dark"] .page-hero p {
+        color: var(--muted);
+      }
+      .form-card {
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        padding: 38px;
+        box-shadow: var(--shadow);
+      }
+      .field label {
+        font-family: "DM Sans", sans-serif;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.25px;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        border-radius: 3px;
+        padding: 14px 15px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        transition:
+          border 0.2s,
+          box-shadow 0.2s;
+      }
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        box-shadow: 0 0 0 3px rgba(167, 93, 98, 0.1);
+      }
+      .contact-layout {
+        gap: 75px;
+      }
+      .contact-info h3 {
+        font-size: 38px;
+      }
+      .info-row {
+        padding: 18px 0;
+      }
+      .info-row strong {
+        color: var(--accent);
+        font-family: "DM Sans", sans-serif;
+        font-size: 9px;
+        letter-spacing: 1.4px;
+      }
+      .notice {
+        border-left-color: var(--accent);
+        border-radius: 0 3px 3px 0;
+      }
+      .footer {
+        background: #21151b;
+        padding: 76px 5% 22px;
+      }
+      .footer-inner {
+        max-width: 1320px;
+      }
+      .footer h3 {
+        font-size: 25px;
+      }
+      .footer-bottom {
+        max-width: 1320px;
+      }
+      .whatsapp {
+        width: 58px;
+        height: 58px;
+        box-shadow: 0 10px 28px rgba(37, 211, 102, 0.28);
+      }
+      .faq-q {
+        font-size: 22px;
+        line-height: 1.4;
+      }
+      .faq-q span {
+        color: var(--accent);
+      }
+      .faq-a {
+        font-size: 13px;
+        line-height: 1.9;
+      }
+      .admin-side {
+        border-radius: 4px;
+      }
+      .metric {
+        border-radius: 4px;
+      }
+      .toast {
+        border-radius: 4px;
+        border-left: 3px solid var(--accent);
+      }
+      .lightbox {
+        backdrop-filter: blur(10px);
+      }
+      ::selection {
+        background: #d9b6b3;
+        color: #2b1920;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      @media (max-width: 1000px) {
+        .nav-links {
+          gap: 13px;
+        }
+        .nav-links a {
+          font-size: 8px;
+        }
+        .packages {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .service-card img {
+          height: 245px;
+        }
+      }
+      @media (max-width: 760px) {
+        .announcement {
+          font-size: 8px;
+          letter-spacing: 1.4px;
+        }
+        .nav-inner {
+          padding: 12px 5%;
+        }
+        .brand-name {
+          font-size: 21px;
+        }
+        .brand-name small {
+          font-size: 7px;
+          letter-spacing: 1.5px;
+        }
+        .nav-links {
+          top: 70px;
+          left: 0;
+          right: 0;
+          padding: 14px 6%;
+          background: var(--bg);
+          box-shadow: 0 20px 30px rgba(30, 16, 22, 0.1);
+        }
+        .nav-links a {
+          font-size: 10px;
+          padding: 8px 0;
+        }
+        .nav-actions .btn {
+          display: none;
+        }
+        .hero {
+          min-height: 690px;
+          background-position: 58% center;
+        }
+        .hero:before {
+          background: linear-gradient(
+            90deg,
+            rgba(30, 16, 22, 0.82),
+            rgba(30, 16, 22, 0.42)
+          );
+        }
+        .hero-content {
+          padding: 90px 7%;
+        }
+        .hero h1 {
+          font-size: clamp(48px, 13vw, 70px);
+          letter-spacing: -1.5px;
+        }
+        .hero p {
+          font-size: 13px;
+        }
+        .hero-note {
+          right: 7%;
+          bottom: 22px;
+          font-size: 15px;
+        }
+        .section {
+          padding: 76px 6%;
+        }
+        .section-head {
+          margin-bottom: 35px;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .service-card img {
+          height: 260px;
+        }
+        .split {
+          gap: 35px;
+        }
+        .split-img {
+          height: 390px;
+          box-shadow: 10px 10px 0 var(--accent-soft);
+        }
+        .stats-inner {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 30px 12px;
+          padding: 48px 6%;
+        }
+        .stat strong {
+          font-size: 43px;
+        }
+        .gallery-grid {
+          columns: 2;
+          column-gap: 10px;
+        }
+        .gallery-item {
+          margin-bottom: 12px;
+        }
+        .packages {
+          grid-template-columns: 1fr;
+        }
+        .package.featured {
+          transform: none;
+          margin-top: 8px;
+        }
+        .page-hero {
+          padding: 82px 7%;
+        }
+        .page-hero h1 {
+          font-size: clamp(38px, 10vw, 54px);
+        }
+        .contact-layout {
+          grid-template-columns: 1fr;
+          gap: 30px;
+        }
+        .form-card {
+          padding: 25px 19px;
+        }
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+          gap: 30px;
+        }
+        .footer-bottom {
+          gap: 10px;
+          flex-direction: column;
+        }
+        .admin-grid {
+          grid-template-columns: 1fr;
+        }
+        .metric-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 420px) {
+        .hero .btn {
+          width: 100%;
+          margin: 10px 0 0;
+        }
+        .gallery-grid {
+          columns: 1;
+        }
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+        .field.full {
+          grid-column: auto;
+        }
+        .footer-inner {
+          grid-template-columns: 1fr;
+        }
+      }
+    
+      /* JASHN MOMENTS — refined editorial redesign */
+      :root {
+        --cream:#e8d8bd;--caramel:#c79a6b;--brown:#8b5e3c;--espresso:#4a2c1f;
+        --ivory:#fbf8f3;--beige:#e8d8bd;--bg:#fbf8f3;--surface:#fff;
+        --text:#211a16;--muted:#75685e;--line:rgba(33,26,22,.11);
+        --shadow:0 22px 70px rgba(37,27,20,.10);--page-width:1320px;
+      }
+      [data-theme="dark"] {
+        --bg:#11100f;--surface:#1b1917;--text:#f5f0e9;--muted:#b8aca0;
+        --line:rgba(245,240,233,.13);--shadow:0 24px 80px rgba(0,0,0,.38);--cream:#30251e;
+      }
+      html{scroll-behavior:smooth;scroll-padding-top:90px}
+      body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.65;letter-spacing:-.012em;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+      ::selection{background:#c79a6b55;color:var(--text)}
+      button,input,select,textarea{font-family:inherit}
+      .announcement{background:#211a16;color:#f7eee3;padding:8px 16px;font-size:10px;letter-spacing:.16em;font-weight:600}
+      .nav{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--line)}
+      .nav-inner{max-width:var(--page-width);padding:12px 5.5%;min-height:68px}
+      .brand{gap:11px}
+      .brand-mark{width:42px;height:42px;object-fit:cover;border-radius:12px;box-shadow:0 4px 14px rgba(74,44,31,.12)}
+      .footer-mark{width:54px;height:54px;border-radius:50%}
+      .brand-name{font:600 19px/1.05 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em;color:var(--text)}
+      .brand-name small{display:block;font-size:9px;letter-spacing:.12em;margin-top:5px;color:var(--muted)}
+      .nav-links{gap:clamp(14px,2.2vw,30px)}
+      .nav-links a{font-size:12px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
+      .nav-links a:hover,.nav-links a.active{color:var(--text)}
+      .nav-actions{gap:12px}
+      .icon-btn,.menu-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:14px}
+      .btn{border-radius:999px;padding:13px 24px;border:1px solid #211a16;background:#211a16;color:#fffaf4;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;box-shadow:none;transition:transform .22s,background .22s,border-color .22s,box-shadow .22s}
+      .btn:hover{background:#60402e;border-color:#60402e;transform:translateY(-2px);box-shadow:0 10px 24px #211a1620}
+      .btn-outline{background:transparent;color:var(--text);border-color:var(--line)}
+      .btn-outline:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+      .btn-small{padding:10px 17px;font-size:12px}
+      .hero{min-height:min(760px,calc(100svh - 90px));color:#fff;background:linear-gradient(90deg,rgba(22,15,11,.72),rgba(22,15,11,.36) 48%,rgba(22,15,11,.08)),url("assets/images/wedding_3.jpg") center 48%/cover no-repeat;isolation:isolate}
+      .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(18,13,10,.36),transparent 45%)}
+      .hero-content{max-width:var(--page-width);padding:clamp(100px,14vw,190px) 7%}
+      .eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--caramel);font-weight:700}
+      .hero h1{max-width:850px;font:600 clamp(54px,8.2vw,112px)/.98 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.075em;margin:22px 0 24px;text-wrap:balance}
+      .hero p{max-width:560px;font-size:clamp(15px,1.5vw,18px);line-height:1.65;color:#f7eee5}
+      .hero .btn{margin:24px 10px 0 0}
+      .hero .btn-outline{color:#fff;border-color:#ffffff80;background:#ffffff12}
+      .hero .btn-outline:hover{background:#fff;color:#211a16}
+      .hero-note{right:5.5%;bottom:28px;font-size:12px;letter-spacing:.08em}
+      .section{max-width:var(--page-width);padding:clamp(70px,8vw,118px) 5.5%}
+      .section-head{max-width:760px;margin-bottom:52px}
+      .section-head h2,.page-hero h1,.split-copy h2{font:600 clamp(38px,5.2vw,68px)/1.04 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.065em;text-wrap:balance;margin:14px 0 18px}
+      .section-head p,.split-copy p{font-size:16px;line-height:1.75;color:var(--muted)}
+      .services-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+      .service-card{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:none;transition:transform .3s,box-shadow .3s}
+      .service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+      .service-card img{height:clamp(190px,22vw,285px);object-fit:cover}
+      .service-copy{padding:25px 25px 28px}
+      .service-copy h3,.package h3{font:650 23px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em}
+      .service-copy p{font-size:13px;line-height:1.65;min-height:64px;color:var(--muted)}
+      .text-link{color:var(--brown);font-size:13px;text-transform:none;letter-spacing:0;border:0;font-weight:650}
+      .text-link:hover{color:var(--caramel)}
+      .split{gap:clamp(32px,7vw,100px)}
+      .split-img{height:clamp(360px,48vw,620px);border-radius:24px;object-fit:cover}
+      .split-copy h2{font-size:clamp(38px,4.7vw,62px)}
+      .ticks li{color:var(--muted);padding:9px 0;font-size:14px}
+      .ticks li:before{content:"✓";font-weight:700;color:var(--brown)}
+      .stats{background:#211a16;color:#fff8ef}
+      .stats-inner{max-width:var(--page-width);padding:62px 5.5%}
+      .stat strong{font:650 clamp(38px,4vw,54px)/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.06em;color:#e8c49c}
+      .stat span{display:block;margin-top:10px;font-size:11px;letter-spacing:.08em;text-transform:none;color:#e4d6c8}
+      .gallery-grid{columns:3;column-gap:18px}
+      .gallery-item{margin-bottom:18px;border-radius:18px}
+      .gallery-item img{border-radius:18px}
+      .filters{gap:8px;margin-bottom:34px}
+      .filter{border-radius:999px;padding:9px 17px;text-transform:none;letter-spacing:0;font-size:12px;background:var(--surface)}
+      .filter.active,.filter:hover{background:#211a16;color:#fff;border-color:#211a16}
+      .process{gap:18px}
+      .process-card{padding:25px 22px;border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 16px 16px}
+      .process-card b{font:650 38px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--caramel);letter-spacing:-.06em}
+      .process-card h3{font:650 20px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em}
+      .process-card p{font-size:13px;color:var(--muted)}
+      .quote{background:#eee4d8;color:#34251c;padding:clamp(58px,8vw,100px) 8%}
+      .quote blockquote{font:500 clamp(26px,4vw,44px)/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em}
+      .quote small{font-size:10px;letter-spacing:.14em}
+      .packages{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+      .package{border:1px solid var(--line);border-radius:20px;padding:28px 22px;background:var(--surface)}
+      .package.featured{border:1px solid var(--caramel);box-shadow:0 12px 40px rgba(74,44,31,.08)}
+      .package .price{font:650 24px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--brown)}
+      .package ul{font-size:12px;line-height:1.8}
+      .faq-list{max-width:900px}
+      .faq-item{border-bottom:1px solid var(--line)}
+      .faq-q{font:600 19px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.03em;padding:22px 0}
+      .faq-a{font-size:14px;line-height:1.7}
+      .page-hero{padding:clamp(70px,9vw,125px) 5.5%;background:var(--cream);color:var(--text)}
+      .page-hero h1{font-size:clamp(44px,6vw,76px)}
+      .page-hero p{max-width:700px;color:var(--muted);font-size:16px}
+      .page-hero .eyebrow{color:var(--brown)}
+      .contact-layout{gap:clamp(30px,6vw,80px)}
+      .form-card{border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,42px);background:var(--surface)}
+      .field label{font-size:11px;letter-spacing:.08em;text-transform:none;font-weight:650}
+      .field input,.field select,.field textarea{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:var(--bg);font-size:14px;transition:border .2s,box-shadow .2s}
+      .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--caramel);box-shadow:0 0 0 4px rgba(199,154,107,.14)}
+      .contact-info h3{font:650 28px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em}
+      .info-row{border-color:var(--line)}
+      .info-row strong{font-size:11px;letter-spacing:.08em;text-transform:none}
+      .footer{background:#211a16;color:#e7d9ca;padding:72px 5.5% 24px}
+      .footer-inner{max-width:var(--page-width);gap:40px}
+      .footer h3{font:650 15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em}
+      .footer a{display:block;color:#d7c6b5;margin:9px 0;font-size:13px}
+      .footer a:hover{color:#fff}
+      .footer-bottom{max-width:var(--page-width);border-top:1px solid #ffffff20;margin:48px auto 0;padding-top:20px;font-size:11px;color:#b9a999}
+      .whatsapp{width:54px;height:54px;right:22px;bottom:22px;border-radius:50%;background:#211a16;color:#fff;border:1px solid #ffffff30;box-shadow:0 8px 26px #0003}
+      .backtop{width:42px;height:42px;border-radius:50%;right:28px;bottom:88px;background:var(--surface);border:1px solid var(--line);color:var(--text)}
+      .toast{border-radius:14px;box-shadow:var(--shadow)}
+      .lightbox img{max-width:min(88vw,1100px);max-height:84vh;object-fit:contain;border-radius:14px}
+      .metric{border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+      .data-table{font-size:13px}
+      button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c79a6b88;outline-offset:3px}
+      @media(max-width:980px){
+        .nav-inner{padding:12px 4%}.nav-links{gap:14px}.nav-links a{font-size:11px}
+        .packages{grid-template-columns:repeat(2,minmax(0,1fr))}.process{grid-template-columns:repeat(2,minmax(0,1fr))}
+      }
+      @media(max-width:760px){
+        .announcement{font-size:9px;letter-spacing:.1em}.nav-inner{min-height:62px}
+        .nav-links{display:none;position:absolute;left:0;right:0;top:100%;padding:16px 5%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+        .nav-links.open{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+        .nav-links a{width:100%;padding:12px 0;font-size:14px}.nav-actions{gap:7px}.nav-actions .btn{display:none}
+        .brand-name{font-size:17px}.brand-mark{width:38px;height:38px}
+        .hero{min-height:690px;min-height:78svh;background-position:58% center}
+        .hero-content{padding:115px 7% 100px}.hero h1{font-size:clamp(48px,13vw,76px)}.hero p{font-size:15px}
+        .hero-note{left:7%;right:auto;font-size:10px}
+        .section{padding:70px 6%}.section-head{text-align:left;margin-bottom:32px}
+        .section-head h2{font-size:clamp(37px,10vw,52px)}
+        .services-grid{grid-template-columns:1fr;gap:16px}
+        .service-card{display:grid;grid-template-columns:minmax(112px,36%) 1fr;align-items:stretch}
+        .service-card img{height:100%;min-height:190px}.service-copy{padding:18px 16px}
+        .service-copy h3{font-size:18px}.service-copy p{min-height:0;font-size:12px}
+        .split{grid-template-columns:1fr;gap:28px}.split-img{height:390px}
+        .stats-inner{grid-template-columns:repeat(2,1fr);gap:32px 14px;padding:48px 6%}
+        .gallery-grid{columns:2;column-gap:10px}.gallery-item{margin-bottom:10px;border-radius:12px}
+        .gallery-item img{border-radius:12px}.packages{grid-template-columns:1fr}
+        .process{grid-template-columns:1fr 1fr;gap:12px}.process-card{padding:20px 15px}
+        .contact-layout{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
+        .footer-inner{grid-template-columns:1fr 1fr;gap:28px}.footer-inner>div:first-child{grid-column:1/-1}
+        .footer-bottom{gap:10px;flex-direction:column}
+      }
+      @media(max-width:420px){
+        .service-card{grid-template-columns:1fr}.service-card img{height:190px;min-height:0}
+        .process{grid-template-columns:1fr}.footer-inner{grid-template-columns:1fr}
+        .footer-inner>div:first-child{grid-column:auto}
+      }
+
+
+      /* Image containers retain their original sizing and composition. */
+      .skip-link { position:fixed; left:12px; top:-60px; z-index:200; padding:10px 14px; background:var(--espresso); color:#fff; }
+      .skip-link:focus { top:12px; }
+      .image-slot { position:relative; min-width:0; }
+      .image-slot > img { display:block; width:100%; }
+      .split-image-slot .split-img { width:100%; }
+
+</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"#organization","name":"Jashn Moments","description":"Event planning for Indian weddings, engagements, birthdays, anniversaries and other celebrations.","slogan":"Every Celebration Deserves to Be Extraordinary"},{"@type":"WebSite","@id":"#website","name":"Jashn Moments","inLanguage":"en-IN","publisher":{"@id":"#organization"}}]}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="root"></div>
+    <noscript><h1>Jashn Moments: Indian wedding and event planners</h1><p>Weddings, birthdays, anniversaries and corporate events. Please enable JavaScript to view the site.</p></noscript>
+    <script>
+const {
+  useState,
+  useEffect
+} = React;
+const API = localStorage.getItem("jm_api") || ((location.hostname === "localhost" || location.hostname === "127.0.0.1") ? "http://127.0.0.1:8000/api" : "/api");
+// Add only verified public contact details and social profile URLs before publishing.
+const CONFIG = { whatsapp: "", email: "", phone: "", instagram: "", facebook: "", youtube: "", pinterest: "" };
+const wa = (msg = "Hello Jashn Moments! I am interested in planning an event. Please share your packages and details.") => CONFIG.whatsapp ? `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}` : "#contact";
+const img = {
+  wedding: "assets/images/event_wedding_mandap.jpg",
+  mandap: "assets/images/wedding_4.jpg",
+  engagement: "assets/images/event_engagement.jpg",
+  birthday: "assets/images/event_birthday.jpg",
+  flowers: "assets/images/haldi.JPG",
+  table: "assets/images/wedding_1.JPG",
+  outdoor: "assets/images/wedding_3.jpg",
+  stage: "assets/images/wedding_6.jpg",
+  corporate: "assets/images/event_corporate.jpg",
+  decor: "assets/images/wedding_2.JPG",
+  mehendi: "assets/images/event_haldi.jpg"
+};
+const services = [["Wedding Planning", "A thoughtful celebration of your story, traditions and the people you love.", img.wedding, "Weddings"], ["Engagement Ceremonies", "An intimate, beautiful beginning designed around your style.", img.engagement, "Engagements"], ["Birthday Parties", "Memorable milestones, playful details and beautifully styled spaces.", img.birthday, "Birthdays"], ["Anniversary Celebrations", "Meaningful moments made special with personal touches.", img.flowers, "Anniversaries"], ["Corporate Events", "Polished conferences, launches, team gatherings and gala evenings.", img.corporate, "Corporate"], ["Baby Showers", "Warm, joyful celebrations for a very special new chapter.", img.flowers, "Private Parties"], ["Haldi & Mehendi", "Colourful pre-wedding festivities with vibrant Indian details.", img.mehendi, "Haldi & Mehendi"], ["Reception Events", "A graceful evening with thoughtful hospitality and statement décor.", img.stage, "Weddings"], ["Destination Weddings", "A seamless celebration experience, wherever your story takes you.", img.outdoor, "Destination"], ["Private Parties", "Personal celebrations with atmosphere, style and ease.", img.table, "Private Parties"], ["Cultural Celebrations", "Respectful, detail-led planning for traditions and community occasions.", img.mandap, "Haldi & Mehendi"], ["Custom Events", "A completely personal event, imagined and planned with you.", img.decor, "Decorations"]];
+const gallery = [["A garden wedding", "Weddings", img.wedding], ["A floral mandap", "Weddings", img.mandap], ["An intimate engagement", "Engagements", img.engagement], ["A joyful birthday", "Birthdays", img.birthday], ["A table in bloom", "Decorations", img.table], ["An outdoor celebration", "Destination", img.outdoor], ["A corporate gathering", "Corporate", img.corporate], ["Floral details", "Decorations", img.flowers], ["A reception evening", "Weddings", img.stage], ["Mehendi moments", "Haldi & Mehendi", img.mehendi], ["Celebration styling", "Anniversaries", img.decor], ["A beautiful setting", "Destination", img.outdoor]];
+const faqs = [["How do I book Jashn Moments?", "Share your event details through our enquiry form or WhatsApp. Our team will connect with you to understand your vision and discuss the next steps."], ["How much does event planning cost?", "Every celebration is different. Pricing depends on event type, guest count, venue, décor, logistics and service scope. Request a tailored quote."], ["Do you require an advance payment?", "Payment milestones and booking confirmation terms are shared in your written proposal. Please review the final agreement before paying."], ["Can I customize the decoration?", "Absolutely. We begin with your preferences, colour palette, traditions and inspiration, then shape a concept around them."], ["Can you help arrange a venue?", "Venue research and coordination can be discussed as part of your event brief and selected service scope."], ["Do you plan destination weddings?", "Yes, destination events can be discussed subject to location, dates, logistics and availability."], ["What if I need to reschedule?", "Please contact us as early as possible. Rescheduling depends on vendor availability and the terms of your signed agreement."], ["Can you handle last-minute bookings?", "We will assess the date, event size and requirements. Availability cannot be guaranteed, but you are welcome to enquire."]];
+function App() {
+  const [page, setPage] = useState(location.hash.replace("#", "") || "home"),
+    [theme, setTheme] = useState(localStorage.getItem("jm_theme") || "light"),
+    [menu, setMenu] = useState(false),
+    [toast, setToast] = useState(""),
+    [filter, setFilter] = useState("All"),
+    [lightbox, setLightbox] = useState(-1),
+    [faq, setFaq] = useState(0),
+    [service, setService] = useState(0),
+    [token, setToken] = useState(localStorage.getItem("jm_token") || ""),
+    [adminTab, setAdminTab] = useState("Overview"),
+    [adminData, setAdminData] = useState([]),
+    [stats, setStats] = useState({}),
+    [busy, setBusy] = useState(false);
+  useEffect(() => {
+    const names = {
+      about: "About Us",
+      services: "Event Planning Services",
+      gallery: "Event Gallery",
+      packages: "Wedding & Event Packages",
+      contact: "Contact Us",
+      faq: "FAQs",
+      booking: "Book Your Event",
+      terms: "Terms & Conditions",
+      privacy: "Privacy Policy",
+      admin: "Admin"
+    };
+    const seo = {
+      home: ["Jashn Moments | Indian Wedding & Event Planning", "Discover Jashn Moments for thoughtful Indian weddings, engagements, birthdays, anniversaries and beautifully planned celebrations."],
+      about: ["About Jashn Moments | Thoughtful Event Planning", "Learn about the Jashn Moments approach to personal celebrations, thoughtful event design and coordinated planning."],
+      services: ["Wedding & Event Planning Services | Jashn Moments", "Explore wedding planning, engagements, birthdays, anniversaries, destination weddings, corporate events and private celebrations."],
+      service: [services[service]?.[0] + " | Jashn Moments", "Explore " + (services[service]?.[0] || "event planning") + " with a considered approach to design, coordination and guest experience."],
+      gallery: ["Event Portfolio & Celebration Gallery | Jashn Moments", "Explore the Jashn Moments event portfolio, including wedding décor, mandap styling and celebration details."],
+      packages: ["Event Planning Packages | Jashn Moments", "Explore event planning package starting points and request a proposal tailored to your celebration."],
+      contact: ["Contact Jashn Moments | Plan Your Celebration", "Get in touch with Jashn Moments and share your event date, location, guest estimate and celebration ideas."],
+      booking: ["Plan an Event | Jashn Moments Enquiry", "Send Jashn Moments your event details to begin a conversation about planning and availability."],
+      faq: ["Event Planning FAQs | Jashn Moments", "Find answers about enquiries, event planning costs, customization, destination weddings and booking arrangements."],
+      terms: ["Terms & Conditions | Jashn Moments", "Read the general terms for enquiries, proposals, event planning, payments, changes and third-party vendors."],
+      privacy: ["Privacy Policy | Jashn Moments", "Learn how Jashn Moments uses information submitted through website event enquiry forms."],
+      admin: ["Admin Sign In | Jashn Moments", "Authorized administration area for Jashn Moments."]
+    };
+    const currentSeo = seo[page] || ["Jashn Moments | Indian Wedding & Event Planning", "Thoughtfully planned Indian weddings and celebrations, shaped around your story."];
+    document.title = currentSeo[0];
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute("content", currentSeo[1]);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", currentSeo[0]);
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) ogDescription.setAttribute("content", currentSeo[1]);
+    const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twitterTitle) twitterTitle.setAttribute("content", currentSeo[0]);
+    const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDescription) twitterDescription.setAttribute("content", currentSeo[1]);
+    const robots = document.querySelector('meta[name="robots"]');
+    if (robots) robots.setAttribute("content", page === "admin" ? "noindex, nofollow" : "index, follow, max-image-preview:large");
+  }, [page, service]);
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("jm_theme", theme);
+  }, [theme]);
+  useEffect(() => {
+    const go = () => setPage(location.hash.replace("#", "") || "home");
+    window.addEventListener("hashchange", go);
+    return () => window.removeEventListener("hashchange", go);
+  }, []);
+  useEffect(() => {
+    if (toast) {
+      const t = setTimeout(() => setToast(""), 3500);
+      return () => clearTimeout(t);
+    }
+  }, [toast]);
+  useEffect(() => {
+    const b = document.querySelector(".backtop");
+    const f = () => {
+      if (b) b.style.display = window.scrollY > 500 ? "block" : "none";
+    };
+    window.addEventListener("scroll", f);
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  const nav = p => {
+    location.hash = p;
+    setPage(p);
+    setMenu(false);
+    window.scrollTo(0, 0);
+  };
+  const notify = m => setToast(m);
+  const api = async (path, opts = {}) => {
+    const r = await fetch(API + path, {
+      ...opts,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? {
+          Authorization: "Bearer " + token
+        } : {}),
+        ...(opts.headers || {})
+      }
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Please check your details");
+    return d;
+  };
+  const submit = async (e, kind) => {
+    e.preventDefault();
+    setBusy(true);
+    const formEl = e.currentTarget;
+    const form = new FormData(formEl);
+    const data = Object.fromEntries([...form.entries()].filter(([, v]) => v !== ""));
+    try {
+      const res = await api("/enquiries", {
+        method: "POST",
+        body: JSON.stringify(data)
+      });
+      notify(`Thank you! Your enquiry reference is ${res.reference || res.reference_number || "received"}.`);
+      formEl.reset();
+    } catch (err) {
+      notify(err.message + " — You can also reach us on WhatsApp.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  const loadAdmin = async () => {
+    try {
+      const s = await api("/admin/dashboard");
+      setStats(s);
+      const d = await api("/admin/enquiries");
+      setAdminData(d.items || d);
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+  const login = async e => {
+    e.preventDefault();
+    setBusy(true);
+    const fd = new FormData(e.currentTarget);
+    try {
+      const r = await fetch(API + "/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          username: fd.get("username"),
+          password: fd.get("password")
+        })
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.detail || "Login failed");
+      localStorage.setItem("jm_token", d.access_token);
+      setToken(d.access_token);
+      notify("Signed in successfully");
+      setTimeout(loadAdmin, 100);
+    } catch (err) {
+      notify(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const updateStatus = async (id, status) => {
+    try {
+      await api("/admin/enquiries/" + id, {
+        method: "PATCH",
+        body: JSON.stringify({
+          status
+        })
+      });
+      notify("Enquiry updated");
+      loadAdmin();
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+  const removeEnquiry = async id => {
+    if (!confirm("Delete this enquiry?")) return;
+    try {
+      await api("/admin/enquiries/" + id, {
+        method: "DELETE"
+      });
+      loadAdmin();
+    } catch (e) {
+      notify(e.message);
+    }
+  };
+  const Header = () => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "announcement"
+  }, "Thoughtfully planned celebrations · Now welcoming event enquiries"), /*#__PURE__*/React.createElement("header", {
+    className: "nav"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "nav-inner"
+  }, /*#__PURE__*/React.createElement("a", {
+    className: "brand",
+    href: "#home",
+    onClick: () => nav("home")
+  }, /*#__PURE__*/React.createElement("img", {
+    className: "brand-mark",
+    src: "assets/images/02_app_icon.png",
+    alt: "Jashn Moments monogram"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "brand-name"
+  }, "Jashn Moments", /*#__PURE__*/React.createElement("small", null, "Celebrations, thoughtfully curated"))), /*#__PURE__*/React.createElement("nav", {
+    className: "nav-links " + (menu ? "open" : "")
+  }, [["home", "Home"], ["about", "Our Story"], ["services", "Services"], ["gallery", "Portfolio"], ["packages", "Packages"], ["contact", "Contact"]].map(([p, n]) => /*#__PURE__*/React.createElement("a", {
+    key: p,
+    className: page === p ? "active" : "",
+    href: "#" + p,
+    onClick: () => nav(p)
+  }, n))), /*#__PURE__*/React.createElement("div", {
+    className: "nav-actions"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "icon-btn",
+    title: "Toggle theme",
+    onClick: () => setTheme(theme === "light" ? "dark" : "light")
+  }, theme === "light" ? "☾" : "☀"), /*#__PURE__*/React.createElement("button", {
+    className: "btn btn-small",
+    onClick: () => nav("booking")
+  }, "Plan an Event"), /*#__PURE__*/React.createElement("button", {
+    className: "menu-btn",
+    onClick: () => setMenu(!menu),
+    "aria-label": "Toggle menu"
+  }, "☰")))));
+  const Footer = () => /*#__PURE__*/React.createElement("footer", {
+    className: "footer"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "footer-inner"
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "brand"
+  }, /*#__PURE__*/React.createElement("img", {
+    className: "brand-mark footer-mark",
+    src: "assets/images/03_instagram_profile_icon.png",
+    alt: "Jashn Moments monogram"
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "brand-name",
+    style: {
+      color: "#fff4e8"
+    }
+  }, "Jashn Moments", /*#__PURE__*/React.createElement("small", {
+    style: {
+      color: "#c9b6a2"
+    }
+  }, "Celebrations, thoughtfully curated"))), /*#__PURE__*/React.createElement("p", {
+    style: {
+      maxWidth: 270,
+      marginTop: 20
+    }
+  }, "We bring people together through meaningful celebrations, considered details and seamless planning."), /*#__PURE__*/React.createElement("a", {
+    href: "#contact",
+    onClick: () => nav("contact")
+  }, "Make an enquiry ↗")), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, "Explore"), [["about", "Our Story"], ["services", "Our Services"], ["gallery", "Portfolio"], ["packages", "Packages"], ["faq", "FAQs"]].map(x => /*#__PURE__*/React.createElement("a", {
+    href: "#" + x[0],
+    onClick: () => nav(x[0])
+  }, x[1]))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, "Information"), [["contact", "Contact"], ["terms", "Terms & Conditions"], ["privacy", "Privacy Policy"], ["admin", "Admin"]].map(x => /*#__PURE__*/React.createElement("a", {
+    href: "#" + x[0],
+    onClick: () => nav(x[0])
+  }, x[1]))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", null, "Get in touch"), /*#__PURE__*/React.createElement("a", { href: "#contact", onClick: () => nav("contact") }, "Send an event enquiry ↗"), CONFIG.email ? /*#__PURE__*/React.createElement("a", { href: "mailto:" + CONFIG.email }, CONFIG.email) : null, CONFIG.phone ? /*#__PURE__*/React.createElement("a", { href: "tel:" + CONFIG.phone.replace(/[^0-9+]/g, "") }, CONFIG.phone) : null, CONFIG.instagram ? /*#__PURE__*/React.createElement("a", { href: CONFIG.instagram, target: "_blank", rel: "noopener noreferrer" }, "Instagram ↗") : null, CONFIG.pinterest ? /*#__PURE__*/React.createElement("a", { href: CONFIG.pinterest, target: "_blank", rel: "noopener noreferrer" }, "Pinterest ↗") : null, /*#__PURE__*/React.createElement("p", null, "Event locations discussed during consultation"))), /*#__PURE__*/React.createElement("div", {
+    className: "footer-bottom"
+  }, /*#__PURE__*/React.createElement("span", null, "© ", new Date().getFullYear(), " Jashn Moments. All rights reserved."), /*#__PURE__*/React.createElement("span", null, "Made for moments that matter.")));
+  const PageHero = ({
+    tag,
+    title,
+    desc
+  }) => /*#__PURE__*/React.createElement("div", {
+    className: "page-hero"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, tag), /*#__PURE__*/React.createElement("h1", null, title), /*#__PURE__*/React.createElement("p", null, desc));
+  const ServiceCards = ({
+    items = services.slice(0, 6)
+  }) => /*#__PURE__*/React.createElement("div", {
+    className: "grid services-grid"
+  }, items.map((s, i) => /*#__PURE__*/React.createElement("article", {
+    className: "service-card",
+    key: s[0]
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "image-slot"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: s[2],
+    alt: s[0] + " event styling",
+    loading: "lazy"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "service-copy"
+  }, /*#__PURE__*/React.createElement("h3", null, s[0]), /*#__PURE__*/React.createElement("p", null, s[1]), /*#__PURE__*/React.createElement("a", {
+    className: "text-link",
+    href: "#service",
+    onClick: () => {
+      setService(services.indexOf(s));
+      nav("service");
+    }
+  }, "Discover the details →")))));
+  const Gallery = ({
+    limit
+  }) => {
+    const cats = ["All", ...new Set(gallery.map(g => g[1]))];
+    const items = gallery.map((g, i) => ({
+      ...{
+        name: g[0],
+        cat: g[1],
+        src: g[2]
+      },
+      i
+    })).filter(g => filter === "All" || g.cat === filter).slice(0, limit || 99);
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+      className: "filters"
+    }, cats.map(c => /*#__PURE__*/React.createElement("button", {
+      className: "filter " + (filter === c ? "active" : ""),
+      onClick: () => setFilter(c)
+    }, c))), /*#__PURE__*/React.createElement("div", {
+      className: "gallery-grid"
+    }, items.map(g => /*#__PURE__*/React.createElement("div", {
+      className: "gallery-item",
+      onClick: () => setLightbox(g.i)
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "image-slot gallery-image-slot"
+    }, /*#__PURE__*/React.createElement("img", {
+      src: g.src,
+      alt: g.name,
+      loading: "lazy"
+    })), /*#__PURE__*/React.createElement("div", {
+      style: {
+        padding: "7px 2px",
+        font: "italic 17px Cormorant Garamond"
+      }
+    }, g.name)))));
+  };
+  const Packages = () => /*#__PURE__*/React.createElement("div", {
+    className: "grid packages"
+  }, [["Essential Celebration", "Thoughtful essentials for a beautiful gathering.", ["Event planning consultation", "Décor concept direction", "Vendor coordination", "Event-day support"]], ["Premium Celebration", "A more involved planning partnership for your big day.", ["Everything in Essential", "Detailed styling and décor plan", "Guest experience coordination", "Extended event-day team"]], ["Luxury Celebration", "A fully considered experience with elevated details.", ["Dedicated planning lead", "Bespoke design direction", "Comprehensive vendor liaison", "Full event management"]], ["Custom Celebration", "A tailored scope shaped around your unique brief.", ["Flexible service combination", "Personalized planning timeline", "Custom vendor requirements", "A proposal made for you"]]].map((p, i) => /*#__PURE__*/React.createElement("div", {
+    className: "package " + (i === 1 ? "featured" : "")
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, i === 1 ? "Most requested" : "Jashn Moments"), /*#__PURE__*/React.createElement("h3", null, p[0]), /*#__PURE__*/React.createElement("p", {
+    className: "muted"
+  }, p[1]), /*#__PURE__*/React.createElement("div", {
+    className: "price"
+  }, "Request a Quote"), /*#__PURE__*/React.createElement("ul", null, p[2].map(x => /*#__PURE__*/React.createElement("li", null, x))), /*#__PURE__*/React.createElement("button", {
+    className: "btn btn-outline",
+    onClick: () => nav("booking")
+  }, "Enquire now"))));
+  const Faqs = () => /*#__PURE__*/React.createElement("div", {
+    className: "faq-list"
+  }, faqs.map((f, i) => /*#__PURE__*/React.createElement("div", {
+    className: "faq-item"
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "faq-q",
+    onClick: () => setFaq(faq === i ? -1 : i)
+  }, f[0], /*#__PURE__*/React.createElement("span", null, faq === i ? "−" : "+")), faq === i && /*#__PURE__*/React.createElement("div", {
+    className: "faq-a"
+  }, f[1]))));
+  const EventForm = ({
+    booking = false
+  }) => /*#__PURE__*/React.createElement("div", {
+    className: "form-card"
+  }, /*#__PURE__*/React.createElement("h2", {
+    style: {
+      font: "500 36px Cormorant Garamond",
+      marginTop: 0
+    }
+  }, booking ? "Tell us what you’re celebrating" : "Let’s start planning"), /*#__PURE__*/React.createElement("p", {
+    className: "muted"
+  }, "Share a few details and our team will be in touch."), /*#__PURE__*/React.createElement("form", {
+    onSubmit: e => submit(e, booking ? "booking" : "enquiry")
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "form-grid"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Full name *"), /*#__PURE__*/React.createElement("input", {
+    name: "name",
+    required: true,
+    placeholder: "Your name"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Email address *"), /*#__PURE__*/React.createElement("input", {
+    name: "email",
+    required: true,
+    type: "email",
+    required: true,
+    placeholder: "you@example.com"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Phone number *"), /*#__PURE__*/React.createElement("input", {
+    name: "phone",
+    required: true,
+    required: true,
+    pattern: "[0-9+() -]{8,18}",
+    placeholder: "+91"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Event category *"), /*#__PURE__*/React.createElement("select", {
+    name: "event_type",
+    required: true,
+    defaultValue: ""
+  }, /*#__PURE__*/React.createElement("option", {
+    value: "",
+    disabled: true
+  }, "Select event"), services.map(s => /*#__PURE__*/React.createElement("option", null, s[0])))), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Event date"), /*#__PURE__*/React.createElement("input", {
+    name: "event_date",
+    type: "date"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Event location"), /*#__PURE__*/React.createElement("input", {
+    name: "location",
+    placeholder: "City / venue"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Estimated budget"), /*#__PURE__*/React.createElement("select", {
+    name: "budget",
+    defaultValue: ""
+  }, /*#__PURE__*/React.createElement("option", {
+    value: ""
+  }, "Select range"), /*#__PURE__*/React.createElement("option", null, "Under ₹1 lakh"), /*#__PURE__*/React.createElement("option", null, "₹1–3 lakh"), /*#__PURE__*/React.createElement("option", null, "₹3–5 lakh"), /*#__PURE__*/React.createElement("option", null, "₹5–10 lakh"), /*#__PURE__*/React.createElement("option", null, "₹10–25 lakh"), /*#__PURE__*/React.createElement("option", null, "₹25 lakh+"), /*#__PURE__*/React.createElement("option", null, "To be discussed"))), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Number of guests"), /*#__PURE__*/React.createElement("input", {
+    name: "guest_count",
+    type: "number",
+    min: "1",
+    placeholder: "Approx. guests"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "field full"
+  }, /*#__PURE__*/React.createElement("label", null, booking ? "Decoration preferences" : "Tell us a little more"), /*#__PURE__*/React.createElement("textarea", {
+    name: "message",
+    placeholder: "Your ideas, requirements, timings or anything we should know..."
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "notice"
+  }, "By submitting, you agree that Jashn Moments may contact you about this enquiry. Please review our", " ", /*#__PURE__*/React.createElement("a", {
+    href: "#privacy",
+    onClick: () => nav("privacy")
+  }, /*#__PURE__*/React.createElement("u", null, "Privacy Policy")), "."), /*#__PURE__*/React.createElement("button", {
+    className: "btn",
+    disabled: busy
+  }, busy ? "Sending…" : booking ? "Send booking enquiry" : "Submit enquiry", " ", "→")));
+  const home = () => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("section", {
+    className: "hero"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "hero-content"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "The art of celebrating beautifully"), /*#__PURE__*/React.createElement("h1", null, "Every Celebration Deserves to Be Extraordinary."), /*#__PURE__*/React.createElement("p", null, "From intimate gatherings to once-in-a-lifetime weddings, we bring your vision to life with thoughtful planning, meaningful details and effortless hospitality."), /*#__PURE__*/React.createElement("button", {
+    className: "btn",
+    onClick: () => nav("booking")
+  }, "Plan your event ↗"), /*#__PURE__*/React.createElement("button", {
+    className: "btn btn-outline",
+    onClick: () => nav("gallery")
+  }, "Explore our work")), /*#__PURE__*/React.createElement("div", {
+    className: "hero-note"
+  }, "Made of moments. Made to be remembered.")), /*#__PURE__*/React.createElement("section", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "What we do"), /*#__PURE__*/React.createElement("h2", null, "Celebrations, shaped around you."), /*#__PURE__*/React.createElement("p", null, "Every event has its own rhythm. We bring the right people, ideas and details together to make it feel unmistakably yours.")), /*#__PURE__*/React.createElement(ServiceCards, null)), /*#__PURE__*/React.createElement("section", {
+    className: "section",
+    style: {
+      paddingTop: 20
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "split"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "image-slot split-image-slot"
+  }, /*#__PURE__*/React.createElement("img", {
+    className: "split-img",
+    src: img.mandap,
+    alt: "Elegant Indian wedding décor",
+    loading: "lazy"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "split-copy"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "A little about us"), /*#__PURE__*/React.createElement("h2", null, "More than an event. A feeling that stays."), /*#__PURE__*/React.createElement("p", null, "At Jashn Moments, we believe the most beautiful celebrations are personal. We listen closely, plan carefully and bring every moving part together—so you can be present for the moments that matter."), /*#__PURE__*/React.createElement("ul", {
+    className: "ticks"
+  }, /*#__PURE__*/React.createElement("li", null, "Thoughtful, personal planning"), /*#__PURE__*/React.createElement("li", null, "Creative concepts with cultural sensitivity"), /*#__PURE__*/React.createElement("li", null, "Clear communication from first call to final farewell")), /*#__PURE__*/React.createElement("button", {
+    className: "btn",
+    onClick: () => nav("about")
+  }, "Discover our story")))), /*#__PURE__*/React.createElement("div", {
+    className: "stats"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "stats-inner"
+  }, [["01", "Personal approach"], ["02", "Detail-led planning"], ["03", "Trusted coordination"], ["∞", "Memorable moments"]].map(x => /*#__PURE__*/React.createElement("div", {
+    className: "stat"
+  }, /*#__PURE__*/React.createElement("strong", null, x[0]), /*#__PURE__*/React.createElement("span", null, x[1]))))), /*#__PURE__*/React.createElement("section", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "Selected moments"), /*#__PURE__*/React.createElement("h2", null, "A glimpse into our world."), /*#__PURE__*/React.createElement("p", null, "Explore event inspiration across celebrations, settings and thoughtful details.")), /*#__PURE__*/React.createElement(Gallery, {
+    limit: 6
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "center",
+    style: {
+      marginTop: 35
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "btn btn-outline",
+    onClick: () => nav("gallery")
+  }, "View the portfolio"))), /*#__PURE__*/React.createElement("section", {
+    className: "section",
+    style: {
+      paddingTop: 10
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "Our approach"), /*#__PURE__*/React.createElement("h2", null, "From first idea to final toast.")), /*#__PURE__*/React.createElement("div", {
+    className: "grid process"
+  }, [["01", "Listen & imagine", "We begin with your story, priorities, traditions and ideas."], ["02", "Design & plan", "We shape a concept, scope, timeline and considered proposal."], ["03", "Coordinate & create", "We bring vendors, logistics and creative details together."], ["04", "Celebrate with ease", "We manage the moving parts so you can enjoy every moment."]].map(p => /*#__PURE__*/React.createElement("div", {
+    className: "process-card"
+  }, /*#__PURE__*/React.createElement("b", null, p[0]), /*#__PURE__*/React.createElement("h3", null, p[1]), /*#__PURE__*/React.createElement("p", null, p[2]))))), /*#__PURE__*/React.createElement("section", {
+    className: "quote"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "The Jashn philosophy"), /*#__PURE__*/React.createElement("blockquote", null, "“The finest celebrations are not simply seen. They are felt, remembered and retold.”"), /*#__PURE__*/React.createElement("small", null, "Thoughtfully curated, always personal")), /*#__PURE__*/React.createElement("section", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "A place to begin"), /*#__PURE__*/React.createElement("h2", null, "Find the right kind of celebration."), /*#__PURE__*/React.createElement("p", null, "Our packages are starting points—not templates. Every proposal is tailored to your brief.")), /*#__PURE__*/React.createElement(Packages, null)), /*#__PURE__*/React.createElement("section", {
+    className: "section",
+    style: {
+      paddingTop: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "A few helpful answers"), /*#__PURE__*/React.createElement("h2", null, "Before the confetti.")), /*#__PURE__*/React.createElement(Faqs, null), /*#__PURE__*/React.createElement("div", {
+    className: "center",
+    style: {
+      marginTop: 28
+    }
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "btn btn-outline",
+    onClick: () => nav("faq")
+  }, "More FAQs"))), /*#__PURE__*/React.createElement("section", {
+    className: "quote"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "Your moment starts here"), /*#__PURE__*/React.createElement("blockquote", null, "Have a date, a dream, or just the beginning of an idea?"), /*#__PURE__*/React.createElement("button", {
+    className: "btn",
+    onClick: () => nav("contact")
+  }, "Let’s talk about it ↗")));
+  const about = () => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PageHero, {
+    tag: "Our story",
+    title: "A celebration should feel like you.",
+    desc: "We are a planning and creative partner for people who believe the best moments deserve care, imagination and intention."
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "split"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "image-slot split-image-slot"
+  }, /*#__PURE__*/React.createElement("img", {
+    className: "split-img",
+    src: img.flowers,
+    alt: "Thoughtful floral event styling"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "split-copy"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "The heart of Jashn"), /*#__PURE__*/React.createElement("h2", null, "Rooted in togetherness. Made for your story."), /*#__PURE__*/React.createElement("p", null, "Jashn means celebration—and Moments are what make one unforgettable. We bring these ideas together through thoughtful event planning, considered design and warm coordination."), /*#__PURE__*/React.createElement("p", null, "From the first conversation to the final detail, our approach is collaborative: understand what matters to you, build a clear plan and create an experience that feels natural and meaningful.")))), /*#__PURE__*/React.createElement("section", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "grid services-grid"
+  }, [["Our mission", "To make event planning feel considered, collaborative and joyful—while creating celebrations that reflect the people at their centre."], ["Our vision", "To be a trusted creative partner for meaningful celebrations, known for thoughtful details and dependable execution."], ["Our values", "Personal attention, transparency, cultural respect, creativity and care in every interaction."]].map(x => /*#__PURE__*/React.createElement("div", {
+    className: "service-card",
+    style: {
+      padding: 28
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "Jashn Moments"), /*#__PURE__*/React.createElement("h3", {
+    style: {
+      font: "500 32px Cormorant Garamond"
+    }
+  }, x[0]), /*#__PURE__*/React.createElement("p", {
+    className: "muted"
+  }, x[1]))))), /*#__PURE__*/React.createElement("section", {
+    className: "quote"
+  }, /*#__PURE__*/React.createElement("blockquote", null, "We don’t believe in one-size-fits-all celebrations. We believe in listening first.")), /*#__PURE__*/React.createElement("section", {
+    className: "section center"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "Meet your planning partner"), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      font: "500 45px Cormorant Garamond"
+    }
+  }, "A team shaped around your event."), /*#__PURE__*/React.createElement("p", {
+    className: "muted"
+  }, "Your dedicated planning team and specialist partners are introduced during consultation, based on your event scope."), /*#__PURE__*/React.createElement("button", {
+    className: "btn",
+    onClick: () => nav("contact")
+  }, "Start a conversation")));
+  const servicesPage = () => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PageHero, {
+    tag: "Our services",
+    title: "Every detail, thoughtfully considered.",
+    desc: "From intimate milestones to multi-day celebrations, explore the ways we can help bring your event to life."
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement(ServiceCards, {
+    items: services
+  })));
+  const servicePage = () => {
+    const s = services[service] || services[0];
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PageHero, {
+      tag: "Our services",
+      title: s[0],
+      desc: s[1]
+    }), /*#__PURE__*/React.createElement("section", {
+      className: "section"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "split"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "image-slot split-image-slot"
+    }, /*#__PURE__*/React.createElement("img", {
+      className: "split-img",
+      src: s[2],
+      alt: s[0]
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "split-copy"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "eyebrow"
+    }, "Your event, your way"), /*#__PURE__*/React.createElement("h2", null, "Designed around what matters to you."), /*#__PURE__*/React.createElement("p", null, s[1], " We work with you to shape a clear plan and a cohesive experience, with scope tailored to your date, location, guest count and priorities."), /*#__PURE__*/React.createElement("ul", {
+      className: "ticks"
+    }, /*#__PURE__*/React.createElement("li", null, "Creative concept and event styling"), /*#__PURE__*/React.createElement("li", null, "Planning timeline and coordination"), /*#__PURE__*/React.createElement("li", null, "Vendor research and liaison as agreed"), /*#__PURE__*/React.createElement("li", null, "Guest experience and event-day support"), /*#__PURE__*/React.createElement("li", null, "Personalized details and finishing touches")), /*#__PURE__*/React.createElement("button", {
+      className: "btn",
+      onClick: () => nav("booking")
+    }, "Enquire about this service"), " ", /*#__PURE__*/React.createElement("a", {
+      className: "btn btn-outline",
+      href: wa("Hello Jashn Moments! I would like to enquire about " + s[0] + ".")
+    }, "WhatsApp us")))), /*#__PURE__*/React.createElement("section", {
+      className: "section"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "section-head"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "eyebrow"
+    }, "Inspired by details"), /*#__PURE__*/React.createElement("h2", null, "Ideas for your celebration.")), /*#__PURE__*/React.createElement(Gallery, {
+      limit: 6
+    })), /*#__PURE__*/React.createElement("section", {
+      className: "section"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "section-head"
+    }, /*#__PURE__*/React.createElement("h2", null, "Frequently asked questions")), /*#__PURE__*/React.createElement(Faqs, null)));
+  };
+  const galleryPage = () => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PageHero, {
+    tag: "The portfolio",
+    title: "A collection of moments.",
+    desc: "A little inspiration for the celebration you are imagining. Explore styles, settings and details."
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement(Gallery, null)));
+  const packagesPage = () => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PageHero, {
+    tag: "Packages",
+    title: "A thoughtful place to begin.",
+    desc: "Every event is different. Choose a starting point and we’ll tailor the scope, creative direction and proposal to your needs."
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement(Packages, null), /*#__PURE__*/React.createElement("p", {
+    className: "notice"
+  }, "Package names describe planning levels, not fixed inclusions or published prices. Final services, vendor costs, taxes and payment milestones are confirmed in a written proposal.")));
+  const contactPage = () => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PageHero, {
+    tag: "Contact",
+    title: "Let’s make something meaningful.",
+    desc: "Tell us what you are celebrating. We would love to hear what you have in mind."
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "contact-layout"
+  }, /*#__PURE__*/React.createElement(EventForm, null), /*#__PURE__*/React.createElement("div", {
+    className: "contact-info"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "We’re listening"), /*#__PURE__*/React.createElement("h3", null, "Good things begin with a conversation."), /*#__PURE__*/React.createElement("p", null, "Share your event date, preferred location and the kind of celebration you have in mind. Our team can then discuss the details and next steps."), CONFIG.email ? /*#__PURE__*/React.createElement("div", { className: "info-row" }, /*#__PURE__*/React.createElement("strong", null, "Email"), /*#__PURE__*/React.createElement("a", { href: "mailto:" + CONFIG.email }, CONFIG.email)) : null, CONFIG.phone ? /*#__PURE__*/React.createElement("div", { className: "info-row" }, /*#__PURE__*/React.createElement("strong", null, "Phone"), /*#__PURE__*/React.createElement("a", { href: "tel:" + CONFIG.phone.replace(/[^0-9+]/g, "") }, CONFIG.phone)) : null, /*#__PURE__*/React.createElement("div", { className: "info-row" }, /*#__PURE__*/React.createElement("strong", null, "Event locations"), /*#__PURE__*/React.createElement("span", null, "Discuss your preferred city and venue with our team.")), CONFIG.whatsapp ? /*#__PURE__*/React.createElement("a", { className: "btn", href: wa(), target: "_blank", rel: "noopener noreferrer" }, "Chat on WhatsApp ↗") : /*#__PURE__*/React.createElement("p", { className: "notice" }, "Use the enquiry form to share your event details. We will follow up using the contact information you provide.")))));
+  const bookingPage = () => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PageHero, {
+    tag: "Event enquiry",
+    title: "Tell us about your big moment.",
+    desc: "A few details will help us understand the event you have in mind. We’ll follow up to discuss availability and next steps."
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "section",
+    style: {
+      maxWidth: 900
+    }
+  }, /*#__PURE__*/React.createElement(EventForm, {
+    booking: true
+  })));
+  const faqPage = () => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PageHero, {
+    tag: "Helpful answers",
+    title: "A few things you may be wondering.",
+    desc: "If your question isn’t here, send us a note and we’ll be happy to help."
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "section"
+  }, /*#__PURE__*/React.createElement(Faqs, null)));
+  const legalPage = (privacy = false) => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(PageHero, {
+    tag: "Jashn Moments",
+    title: privacy ? "Privacy Policy" : "Terms & Conditions",
+    desc: privacy ? "How information submitted through our website enquiries is used." : "The general terms that apply when you enquire about event planning services."
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "section legal",
+    style: {
+      maxWidth: 900
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "notice"
+  }, privacy ? "We collect only the details you choose to submit through our enquiry forms so that we can respond to your request. Please avoid including sensitive personal information in the message field." : "An enquiry submitted through this website is a request for information and does not, by itself, create a confirmed event booking. Final scope, fees, payment terms, cancellation arrangements and responsibilities must be agreed in a written proposal or service agreement."), (privacy ? [["1. Information we collect", "We may collect information you choose to provide, including your name, email address, phone number, event details, location, guest estimate, budget range and messages submitted through our forms."], ["2. How we use information", "We use enquiry information to respond to requests, prepare proposals, coordinate services where engaged, improve our communications and meet applicable legal obligations."], ["3. Storage and protection", "Enquiry records are processed by the website service and stored in its configured database. Access should be restricted to authorized personnel. No online transmission or storage method can be guaranteed completely secure."], ["4. Sharing with service providers", "We may share relevant information with event vendors or service providers only where needed to respond to your request or deliver agreed services, subject to appropriate safeguards."], ["5. Browser storage", "The website uses browser local storage to remember your display theme and, where configured, the API endpoint and admin session token. This release does not include a configured analytics or advertising integration."], ["6. Your choices and rights", "You may contact us to request access, correction or deletion of personal information, subject to applicable law and legitimate record-retention requirements."], ["7. Children’s information", "Our enquiry forms are intended for adults. Please do not submit personal information about a child unless you are authorized to do so."], ["8. Changes and contact", "We may update this policy when our services or legal obligations change. For a privacy request, submit a message through the website enquiry form and identify it as a privacy request."]] : [["1. Introduction", "These terms describe the general enquiry and planning process for Jashn Moments. The final event-specific proposal or signed service agreement takes precedence where it contains additional or different terms."], ["2. Enquiry, booking and confirmation", "An enquiry is not a confirmed booking. A booking is confirmed only after written acceptance of the proposal, completion of required documentation and receipt of the agreed advance payment."], ["3. Fees and advance payments", "Fees, taxes, vendor costs, payment milestones and due dates must be stated in the written proposal. Do not rely on verbal estimates where a written agreement is required."], ["4. Cancellation and refunds", "Cancellation charges, non-refundable commitments and refund timelines must be expressly stated in the signed event agreement and comply with applicable law."], ["5. Rescheduling", "Rescheduling requests are subject to venue, vendor and team availability. Additional costs or changes to scope will be discussed and documented in writing."], ["6. Client responsibilities", "The client should provide accurate information, approvals, guest and venue details, required permissions and timely decisions, and ensure a safe and lawful event environment."], ["7. Changes to event scope", "Changes to dates, guest counts, services, venue or design may affect fees and delivery. Any material change should be agreed in writing."], ["8. Third-party vendors", "Some services may be delivered by independent venues or vendors. Their availability, terms and performance may be subject to separate contracts. Responsibilities should be clarified in the event agreement."], ["9. Force majeure", "Where events beyond reasonable control materially affect delivery, the parties should communicate promptly and agree reasonable alternatives under the signed agreement and applicable law."], ["10. Photography and media", "Use of event photographs, names or testimonials for promotion requires appropriate permission. Specify consent, opt-out and any restrictions in writing."], ["11. Liability and dispute resolution", "Liability, governing law, jurisdiction and dispute-resolution provisions must be reviewed by legal counsel and included in the final signed agreement."], ["12. Contact", "For questions about these terms, submit an enquiry through the website contact form and include the subject of your request."]]).map(x => /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h2", null, x[0]), /*#__PURE__*/React.createElement("p", null, x[1])))));
+  const adminPage = () => /*#__PURE__*/React.createElement("section", {
+    className: "section admin-shell"
+  }, !token ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      maxWidth: 430,
+      margin: "auto"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "section-head"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "Restricted area"), /*#__PURE__*/React.createElement("h2", null, "Admin sign in"), /*#__PURE__*/React.createElement("p", null, "Authorized Jashn Moments team members only.")), /*#__PURE__*/React.createElement("div", {
+    className: "form-card"
+  }, /*#__PURE__*/React.createElement("form", {
+    onSubmit: login
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Username"), /*#__PURE__*/React.createElement("input", {
+    name: "username",
+    required: true,
+    autoComplete: "username"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "spacer"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "field"
+  }, /*#__PURE__*/React.createElement("label", null, "Password"), /*#__PURE__*/React.createElement("input", {
+    name: "password",
+    type: "password",
+    required: true,
+    autoComplete: "current-password"
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "spacer"
+  }), /*#__PURE__*/React.createElement("button", {
+    className: "btn",
+    disabled: busy
+  }, "Sign in")))) : /*#__PURE__*/React.createElement("div", {
+    className: "admin-grid"
+  }, /*#__PURE__*/React.createElement("aside", {
+    className: "admin-side"
+  }, /*#__PURE__*/React.createElement("h3", {
+    style: {
+      font: "26px Cormorant Garamond"
+    }
+  }, "Jashn Admin"), ["Overview", "Enquiries"].map(t => /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      setAdminTab(t);
+      loadAdmin();
+    }
+  }, t)), /*#__PURE__*/React.createElement("button", {
+    onClick: () => {
+      localStorage.removeItem("jm_token");
+      setToken("");
+      notify("Signed out");
+    }
+  }, "Sign out")), /*#__PURE__*/React.createElement("div", {
+    className: "admin-main"
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      justifyContent: "space-between",
+      alignItems: "center"
+    }
+  }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow"
+  }, "Management"), /*#__PURE__*/React.createElement("h2", {
+    style: {
+      font: "42px Cormorant Garamond",
+      margin: "5px 0 20px"
+    }
+  }, adminTab)), /*#__PURE__*/React.createElement("button", {
+    className: "btn btn-outline btn-small",
+    onClick: loadAdmin
+  }, "Refresh")), adminTab === "Overview" ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "grid metric-grid"
+  }, [["Total enquiries", stats.total_enquiries ?? "—"], ["Pending", stats.pending_enquiries ?? "—"], ["Confirmed", stats.confirmed_bookings ?? "—"], ["Bookings", stats.total_bookings ?? "—"]].map(x => /*#__PURE__*/React.createElement("div", {
+    className: "metric"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "muted"
+  }, x[0]), /*#__PURE__*/React.createElement("strong", null, x[1])))), /*#__PURE__*/React.createElement("div", {
+    className: "spacer"
+  }), /*#__PURE__*/React.createElement("h3", {
+    style: {
+      font: "28px Cormorant Garamond"
+    }
+  }, "Recent enquiries"), /*#__PURE__*/React.createElement(EnquiryTable, null)) : /*#__PURE__*/React.createElement(EnquiryTable, null))));
+  const EnquiryTable = () => /*#__PURE__*/React.createElement("div", {
+    className: "table-wrap"
+  }, /*#__PURE__*/React.createElement("table", {
+    className: "data-table"
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "Reference"), /*#__PURE__*/React.createElement("th", null, "Name"), /*#__PURE__*/React.createElement("th", null, "Event"), /*#__PURE__*/React.createElement("th", null, "Contact"), /*#__PURE__*/React.createElement("th", null, "Status"), /*#__PURE__*/React.createElement("th", null, "Actions"))), /*#__PURE__*/React.createElement("tbody", null, adminData.length ? adminData.map(x => /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", null, x.reference || x.reference_number || x.id), /*#__PURE__*/React.createElement("td", null, x.name), /*#__PURE__*/React.createElement("td", null, x.event_type), /*#__PURE__*/React.createElement("td", null, x.email, /*#__PURE__*/React.createElement("br", null), x.phone), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("select", {
+    value: x.status || "pending",
+    onChange: e => updateStatus(x.id, e.target.value)
+  }, /*#__PURE__*/React.createElement("option", null, "pending"), /*#__PURE__*/React.createElement("option", null, "contacted"), /*#__PURE__*/React.createElement("option", null, "confirmed"), /*#__PURE__*/React.createElement("option", null, "cancelled"), /*#__PURE__*/React.createElement("option", null, "archived"))), /*#__PURE__*/React.createElement("td", null, /*#__PURE__*/React.createElement("button", {
+    className: "btn btn-small btn-outline",
+    onClick: () => removeEnquiry(x.id)
+  }, "Delete")))) : /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("td", {
+    colSpan: "6"
+  }, "No enquiries yet.")))));
+  let content;
+  switch (page) {
+    case "home":
+      content = home();
+      break;
+    case "about":
+      content = about();
+      break;
+    case "services":
+      content = servicesPage();
+      break;
+    case "service":
+      content = servicePage();
+      break;
+    case "gallery":
+      content = galleryPage();
+      break;
+    case "packages":
+      content = packagesPage();
+      break;
+    case "contact":
+      content = contactPage();
+      break;
+    case "booking":
+      content = bookingPage();
+      break;
+    case "faq":
+      content = faqPage();
+      break;
+    case "terms":
+      content = legalPage(false);
+      break;
+    case "privacy":
+      content = legalPage(true);
+      break;
+    case "admin":
+      content = adminPage();
+      break;
+    default:
+      content = /*#__PURE__*/React.createElement("section", {
+        className: "section center"
+      }, /*#__PURE__*/React.createElement("div", {
+        className: "eyebrow"
+      }, "404 · Not found"), /*#__PURE__*/React.createElement("h1", {
+        style: {
+          font: "60px Cormorant Garamond"
+        }
+      }, "This moment got away."), /*#__PURE__*/React.createElement("button", {
+        className: "btn",
+        onClick: () => nav("home")
+      }, "Back to home"));
+  }
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement(Header, null), /*#__PURE__*/React.createElement("main", { id: "main-content" }, content), /*#__PURE__*/React.createElement(Footer, null), CONFIG.whatsapp ? /*#__PURE__*/React.createElement("a", {
+    className: "whatsapp",
+    href: wa(),
+    target: "_blank",
+    rel: "noopener noreferrer",
+    "aria-label": "Chat on WhatsApp"
+  }, "◉") : null, /*#__PURE__*/React.createElement("button", {
+    className: "backtop",
+    onClick: () => window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    })
+  }, "↑"), toast && /*#__PURE__*/React.createElement("div", {
+    className: "toast"
+  }, toast), lightbox >= 0 && /*#__PURE__*/React.createElement("div", {
+    className: "lightbox",
+    onClick: () => setLightbox(-1)
+  }, /*#__PURE__*/React.createElement("button", {
+    className: "close",
+    onClick: () => setLightbox(-1)
+  }, "×"), /*#__PURE__*/React.createElement("button", {
+    className: "prev",
+    onClick: e => {
+      e.stopPropagation();
+      setLightbox((lightbox + gallery.length - 1) % gallery.length);
+    }
+  }, "‹"), /*#__PURE__*/React.createElement("div", {
+    className: "image-slot lightbox-image-slot"
+  }, /*#__PURE__*/React.createElement("img", {
+    src: gallery[lightbox][2],
+    alt: gallery[lightbox][0],
+    onClick: e => e.stopPropagation()
+  })), /*#__PURE__*/React.createElement("button", {
+    className: "next",
+    onClick: e => {
+      e.stopPropagation();
+      setLightbox((lightbox + 1) % gallery.length);
+    }
+  }, "›")));
+}
+ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
+</script>
+  </body>
+</html>
