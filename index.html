@@ -3,6 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <meta name="description" content="Discover Jashn Moments, an event planning studio for Indian weddings, engagements, birthdays, anniversaries and thoughtfully curated celebrations. Share your event brief to start planning." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#4A2C1F" />
@@ -1732,7 +1735,350 @@
       .image-slot > img { display:block; width:100%; }
       .split-image-slot .split-img { width:100%; }
 
-</style>
+
+      /* JASHN MOMENTS — playful celebration refresh */
+      :root {
+        --bg: #fffaf4;
+        --surface: #ffffff;
+        --text: #392b3d;
+        --muted: #817486;
+        --line: #f0e3ed;
+        --espresso: #50334f;
+        --brown: #76516f;
+        --caramel: #e5a66f;
+        --cream: #fff0df;
+        --accent: #d87591;
+        --accent-soft: #fce8ef;
+        --mint: #dff3e9;
+        --lavender: #eee8ff;
+        --shadow: 0 18px 45px rgba(91, 57, 91, .10);
+      }
+      [data-theme="dark"] {
+        --bg: #19151d;
+        --surface: #251e2b;
+        --text: #fff4f7;
+        --muted: #c4b4c6;
+        --line: #423448;
+        --espresso: #38263d;
+        --brown: #e3b3d0;
+        --cream: #342837;
+        --accent: #f09bb4;
+        --accent-soft: #3b2938;
+        --mint: #243a35;
+        --lavender: #332b45;
+        --shadow: 0 18px 45px rgba(0,0,0,.28);
+      }
+      html { scroll-behavior:smooth; scroll-padding-top:90px; }
+      body {
+        font-family:"Nunito",sans-serif;
+        font-size:16px;
+        line-height:1.75;
+        letter-spacing:0;
+        background:
+          radial-gradient(circle at 4% 12%, rgba(248,214,225,.22), transparent 22rem),
+          radial-gradient(circle at 96% 42%, rgba(222,238,226,.28), transparent 24rem),
+          var(--bg);
+        color:var(--text);
+      }
+      h1,h2,h3,h4,.brand-name,.monogram,.stat strong,.process-card b,
+      .faq-q,.legal h2,.service-copy h3,.package h3,.contact-info h3,.footer h3,
+      .quote blockquote,.metric strong {
+        font-family:"Baloo 2",sans-serif;
+        letter-spacing:-.035em;
+      }
+      .announcement {
+        background:#50334f;
+        color:#fff8fb;
+        padding:10px 16px;
+        font-size:11px;
+        letter-spacing:.12em;
+        font-weight:800;
+      }
+      .nav {
+        background:color-mix(in srgb,var(--bg) 88%,transparent);
+        backdrop-filter:blur(18px);
+        box-shadow:0 8px 30px rgba(80,51,79,.05);
+      }
+      .nav-inner { max-width:1360px; min-height:76px; padding:13px 5.5%; }
+      .brand { gap:12px; }
+      .monogram {
+        width:46px;height:46px;border-radius:16px 16px 16px 5px;
+        background:linear-gradient(145deg,#ffe2eb,#f4e9ff);
+        border:2px solid #fff;
+        box-shadow:0 5px 0 #e8c9db;
+        color:#754a70;font-size:24px;font-weight:800;
+      }
+      .brand-name { font-size:25px;line-height:1;color:var(--text);font-weight:800; }
+      .brand-name small {
+        font-family:"Nunito",sans-serif;font-size:9px;letter-spacing:.17em;
+        font-weight:900;color:var(--muted);margin-top:5px;
+      }
+      .nav-links { gap:clamp(12px,1.8vw,25px); }
+      .nav-links a {
+        font-size:13px;font-weight:800;letter-spacing:0;text-transform:none;
+        padding:8px 2px;position:relative;
+      }
+      .nav-links a:after {
+        content:"";position:absolute;left:0;right:100%;bottom:1px;height:3px;
+        border-radius:8px;background:var(--accent);transition:right .22s ease;
+      }
+      .nav-links a:hover:after,.nav-links a.active:after { right:0; }
+      .nav-links a:hover,.nav-links a.active { color:var(--accent); }
+      .icon-btn,.menu-btn {
+        width:42px;height:42px;border-radius:15px;background:var(--surface);
+        border:1px solid var(--line);box-shadow:0 4px 0 var(--line);
+      }
+      .btn {
+        border:2px solid var(--espresso);border-radius:999px;
+        background:var(--espresso);color:#fff;padding:13px 25px;
+        font-family:"Nunito",sans-serif;font-size:14px;font-weight:900;
+        letter-spacing:0;text-transform:none;box-shadow:0 5px 0 #d9c4d8;
+        transition:transform .2s,box-shadow .2s,background .2s;
+      }
+      .btn:hover {
+        background:var(--accent);border-color:var(--accent);color:#fff;
+        transform:translateY(-3px) rotate(-1deg);box-shadow:0 8px 0 #e8c5d5;
+      }
+      .btn:active { transform:translateY(2px);box-shadow:0 2px 0 #d9c4d8; }
+      .btn-outline { background:var(--surface);color:var(--text);border-color:var(--line); }
+      .btn-outline:hover { background:var(--lavender);border-color:#d9c9f5;color:var(--text); }
+      .btn-small { padding:10px 18px;font-size:12px; }
+      .hero {
+        min-height:min(760px,calc(100svh - 90px));
+        border-radius:0 0 42px 42px;overflow:hidden;
+        background:
+          linear-gradient(90deg,rgba(39,25,43,.78),rgba(54,35,57,.38) 56%,rgba(54,35,57,.12)),
+          url("assets/images/wedding_3.jpg") center 48%/cover no-repeat;
+      }
+      .hero:before {
+        content:"✦";position:absolute;right:9%;top:13%;font-size:clamp(50px,8vw,100px);
+        color:#ffe2b9;opacity:.85;transform:rotate(12deg);text-shadow:0 5px 25px #0003;
+        animation:jashnFloat 5s ease-in-out infinite;
+      }
+      .hero-content { max-width:1360px;padding:clamp(85px,12vw,160px) 7%; }
+      .hero .eyebrow {
+        display:inline-flex;align-items:center;gap:8px;
+        padding:8px 15px;border:1px solid #ffffff66;border-radius:999px;
+        background:#ffffff18;color:#ffe1b7;font-size:11px;letter-spacing:.12em;
+        backdrop-filter:blur(8px);
+      }
+      .hero h1 {
+        max-width:850px;margin:24px 0 18px;
+        font:800 clamp(58px,8.5vw,112px)/.98 "Baloo 2",sans-serif;
+        letter-spacing:-.065em;text-wrap:balance;
+        text-shadow:0 5px 25px #21142640;
+      }
+      .hero h1 em { color:#ffd5a8;font-style:normal; }
+      .hero p { max-width:570px;font-size:clamp(16px,1.5vw,19px);line-height:1.75;color:#fff5f4; }
+      .hero .btn { margin:24px 10px 0 0; }
+      .hero-note {
+        right:5.5%;bottom:30px;font:700 15px "Nunito",sans-serif;
+        background:#fff3e7;color:#674766;padding:10px 17px;border-radius:999px;
+        transform:rotate(-3deg);box-shadow:0 5px 0 #d7b7c9;
+      }
+      .section { max-width:1360px;padding:clamp(75px,8vw,116px) 5.5%; }
+      .section-head { max-width:760px;margin-bottom:48px; }
+      .eyebrow { color:var(--accent);font-size:11px;letter-spacing:.14em;font-weight:900; }
+      .section-head h2,.page-hero h1,.split-copy h2 {
+        font:800 clamp(42px,5.4vw,68px)/1.05 "Baloo 2",sans-serif;
+        letter-spacing:-.055em;margin:12px 0 15px;
+      }
+      .section-head p,.split-copy p { font-size:16px;line-height:1.85;color:var(--muted); }
+      .services-grid { gap:24px; }
+      .service-card {
+        border:1px solid var(--line);border-radius:25px;background:var(--surface);
+        box-shadow:0 8px 0 #f0e3ed;transition:transform .25s,box-shadow .25s;
+      }
+      .service-card:nth-child(3n+1) { border-radius:25px 25px 25px 8px; }
+      .service-card:nth-child(3n+2) { border-radius:25px 8px 25px 25px; }
+      .service-card:hover { transform:translateY(-8px) rotate(-.6deg);box-shadow:var(--shadow); }
+      .service-card img { height:270px;border-radius:24px 24px 0 0;filter:saturate(1.05); }
+      .service-copy { padding:23px 25px 27px; }
+      .service-copy h3,.package h3 { font-size:29px;line-height:1.1;font-weight:800; }
+      .service-copy p { font-size:14px;line-height:1.75;min-height:70px; }
+      .text-link {
+        display:inline-flex;align-items:center;gap:8px;color:var(--accent);
+        font-size:12px;font-weight:900;letter-spacing:.03em;text-transform:none;
+        border:0;padding:7px 0;
+      }
+      .text-link:after { content:"↗";transition:transform .2s; }
+      .text-link:hover:after { transform:translate(4px,-3px); }
+      .split { gap:75px; }
+      .split-img {
+        border-radius:34px 34px 34px 10px;height:550px;
+        box-shadow:14px 14px 0 var(--accent-soft),26px 26px 0 var(--mint);
+      }
+      .ticks li { font-size:15px;padding:8px 0; }
+      .ticks li:before { content:"✿";color:var(--accent);font-size:18px; }
+      .stats {
+        background:linear-gradient(120deg,#50334f,#775273);
+        border-radius:34px;margin:0 3%;overflow:hidden;
+      }
+      .stats-inner { max-width:1280px;padding:65px 5%;gap:25px; }
+      .stat strong { font-size:clamp(42px,5vw,62px);color:#ffcf9f;font-weight:800; }
+      .stat span { font-size:11px;letter-spacing:.09em;font-weight:900; }
+      .gallery-grid { column-gap:18px; }
+      .gallery-item { border-radius:20px;margin-bottom:18px; }
+      .gallery-item img { border-radius:20px;transition:transform .5s,filter .3s; }
+      .gallery-item:hover img { transform:scale(1.06) rotate(1deg);filter:saturate(1.15); }
+      .filters { gap:10px; }
+      .filter {
+        border:1px solid var(--line);border-radius:999px;background:var(--surface);
+        color:var(--muted);padding:10px 18px;font-size:12px;font-weight:900;
+        letter-spacing:0;text-transform:none;box-shadow:0 3px 0 var(--line);
+        transition:all .2s;
+      }
+      .filter.active,.filter:hover {
+        background:var(--accent);border-color:var(--accent);color:white;
+        transform:translateY(-2px);box-shadow:0 5px 0 #e9c3d1;
+      }
+      .process { gap:18px; }
+      .process-card {
+        border:1px solid var(--line);border-top:0;border-radius:22px;
+        padding:25px;background:var(--surface);box-shadow:0 6px 0 var(--lavender);
+        transition:transform .2s;
+      }
+      .process-card:hover { transform:translateY(-6px) rotate(.5deg); }
+      .process-card b {
+        display:inline-grid;place-items:center;width:58px;height:58px;
+        border-radius:20px;background:var(--accent-soft);color:var(--accent);
+        font-size:30px;font-weight:800;
+      }
+      .process-card h3 { font-size:25px;font-weight:800; }
+      .process-card p { font-size:14px;line-height:1.75; }
+      .quote {
+        margin:0 3%;border-radius:34px;background:var(--lavender);
+        color:#50334f;padding:75px 8%;
+      }
+      [data-theme="dark"] .quote { background:#302638;color:#f9eaf4; }
+      .quote blockquote { font-size:clamp(28px,3.7vw,43px);font-weight:700;line-height:1.25; }
+      .quote small { font-size:10px;font-weight:900;letter-spacing:.15em; }
+      .packages { gap:20px; }
+      .package {
+        border:1px solid var(--line);border-radius:24px;padding:30px 25px;
+        box-shadow:0 7px 0 var(--line);transition:transform .22s,box-shadow .22s;
+      }
+      .package:hover { transform:translateY(-7px);box-shadow:var(--shadow); }
+      .package.featured { border:2px solid var(--accent);transform:translateY(-8px); }
+      .package.featured:hover { transform:translateY(-12px); }
+      .package.featured:before {
+        content:"MOST LOVED ✨";border-radius:999px;top:-14px;left:22px;
+        padding:6px 14px;font:900 10px "Nunito",sans-serif;letter-spacing:.06em;
+      }
+      .package .price { font:800 27px "Baloo 2",sans-serif;color:var(--accent); }
+      .package ul { font-size:13px;line-height:2.1; }
+      .faq-item { border-bottom:1px solid var(--line); }
+      .faq-q { font-size:23px;font-weight:800;padding:20px 0; }
+      .faq-q span { color:var(--accent);font-weight:900; }
+      .faq-a { font-size:15px;line-height:1.8; }
+      .page-hero {
+        padding:clamp(80px,10vw,125px) 5%;
+        background:
+          radial-gradient(circle at 15% 25%,#f8dce6 0 5%,transparent 5.5%),
+          radial-gradient(circle at 85% 75%,#dff2e8 0 7%,transparent 7.5%),
+          var(--cream);
+        border-radius:0 0 36px 36px;
+      }
+      [data-theme="dark"] .page-hero { background:var(--cream); }
+      .page-hero h1 { font-size:clamp(44px,6vw,72px); }
+      .page-hero p { font-size:16px;line-height:1.8;color:var(--muted); }
+      .form-card {
+        border:1px solid var(--line);border-radius:28px;padding:38px;
+        box-shadow:var(--shadow);
+      }
+      .field label { font-size:11px;font-weight:900;letter-spacing:.07em; }
+      .field input,.field select,.field textarea {
+        border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;
+        font:600 14px "Nunito",sans-serif;transition:border .2s,box-shadow .2s,background .2s;
+      }
+      .field input:focus,.field select:focus,.field textarea:focus {
+        border-color:var(--accent);box-shadow:0 0 0 4px #d8759120;
+      }
+      .contact-layout { gap:65px; }
+      .contact-info h3 { font-size:40px;font-weight:800; }
+      .info-row { padding:18px 0; }
+      .info-row strong { color:var(--accent);font-size:11px;font-weight:900; }
+      .notice { border-left-color:var(--accent);border-radius:0 14px 14px 0;font-size:13px; }
+      .footer {
+        background:#2e2031;color:#f9eefa;padding:76px 5% 24px;
+        border-radius:36px 36px 0 0;
+      }
+      .footer h3 { font-size:28px;font-weight:800; }
+      .footer p,.footer a { font-size:13px;line-height:1.8; }
+      .footer-bottom { font-size:12px; }
+      .whatsapp {
+        width:62px;height:62px;border:4px solid var(--bg);
+        box-shadow:0 8px 0 #159c4b,0 12px 25px #0002;
+        transition:transform .2s;
+      }
+      .whatsapp:hover { transform:translateY(-5px) rotate(8deg) scale(1.05); }
+      .backtop {
+        width:43px;height:43px;border-radius:15px;
+        box-shadow:0 4px 0 #d9c4d8;font-size:20px;
+      }
+      .toast { border-radius:18px;border:1px solid #ffffff40;box-shadow:var(--shadow);font-weight:800; }
+      .lightbox { backdrop-filter:blur(12px); }
+      .lightbox button { border-radius:15px; }
+      .admin-side,.metric,.form-card,.data-table { border-radius:18px; }
+      .metric { box-shadow:0 5px 0 var(--line); }
+      .metric strong { font-size:39px;font-weight:800; }
+      .data-table { overflow:hidden;font-size:13px; }
+      .data-table th,.data-table td { padding:14px; }
+      a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+        outline:3px solid var(--accent);outline-offset:3px;
+      }
+      @keyframes jashnFloat {
+        0%,100% { transform:translateY(0) rotate(12deg); }
+        50% { transform:translateY(-13px) rotate(20deg); }
+      }
+      @media (prefers-reduced-motion:reduce) {
+        *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important; }
+      }
+      @media (max-width:1000px) {
+        .nav-links { gap:10px; }
+        .nav-links a { font-size:11px; }
+        .hero h1 { font-size:clamp(54px,9vw,86px); }
+      }
+      @media (max-width:760px) {
+        .announcement { font-size:9px;letter-spacing:.08em; }
+        .nav-inner { min-height:66px; }
+        .brand-name { font-size:22px; }
+        .hero { min-height:660px;border-radius:0 0 28px 28px; }
+        .hero:before { right:7%;top:8%;font-size:54px; }
+        .hero h1 { font-size:clamp(52px,13vw,76px);letter-spacing:-.06em; }
+        .hero p { font-size:15px; }
+        .hero-note { display:none; }
+        .section { padding:75px 6%; }
+        .services-grid { grid-template-columns:1fr; }
+        .service-card img { height:250px; }
+        .split { gap:38px; }
+        .split-img { height:390px;box-shadow:9px 9px 0 var(--accent-soft),17px 17px 0 var(--mint); }
+        .stats { margin:0 3%;border-radius:25px; }
+        .stats-inner { grid-template-columns:repeat(2,1fr);gap:28px 12px;padding:48px 5%; }
+        .stat strong { font-size:45px; }
+        .gallery-grid { columns:2;column-gap:12px; }
+        .gallery-item { margin-bottom:12px;border-radius:15px; }
+        .gallery-item img { border-radius:15px; }
+        .packages { grid-template-columns:1fr; }
+        .package.featured { transform:none;margin-top:8px; }
+        .package.featured:hover { transform:translateY(-5px); }
+        .process { grid-template-columns:1fr 1fr; }
+        .quote { margin:0 3%;border-radius:25px;padding:55px 7%; }
+        .contact-layout { grid-template-columns:1fr;gap:30px; }
+        .form-card { padding:25px 19px; }
+        .footer-inner { grid-template-columns:1fr 1fr;gap:25px; }
+        .footer-bottom { display:flex;flex-direction:column;gap:8px; }
+      }
+      @media (max-width:420px) {
+        .hero .btn { width:100%;margin:12px 0 0; }
+        .gallery-grid { columns:1; }
+        .process { grid-template-columns:1fr; }
+        .footer-inner { grid-template-columns:1fr; }
+        .stats-inner { gap:24px 8px; }
+        .stat span { font-size:9px; }
+      }
+
+    </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"#organization","name":"Jashn Moments","description":"Event planning for Indian weddings, engagements, birthdays, anniversaries and other celebrations.","slogan":"Every Celebration Deserves to Be Extraordinary"},{"@type":"WebSite","@id":"#website","name":"Jashn Moments","inLanguage":"en-IN","publisher":{"@id":"#organization"}}]}</script>
   </head>
   <body>
