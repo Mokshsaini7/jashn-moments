@@ -2671,7 +2671,107 @@
       @media (prefers-reduced-motion: reduce) {
         *,*::before,*::after { scroll-behavior:auto !important; }
       }
-</style>
+
+      /* Playful interaction layer: lively, rounded, and still premium */
+      :root {
+        --play-ease: cubic-bezier(.2,.8,.2,1);
+      }
+      body { font-family: "Nunito", sans-serif; }
+      h1,h2,h3,.brand-name { font-family: "Baloo 2", sans-serif; }
+      .btn,.filter,.icon-btn,.menu-btn,.backtop,.faq-q {
+        transition: transform .22s var(--play-ease), box-shadow .22s var(--play-ease),
+                    background .22s ease, color .22s ease, border-color .22s ease;
+      }
+      .btn {
+        border-radius: 999px;
+        box-shadow: 0 5px 0 rgba(33,25,20,.18);
+        position: relative;
+        overflow: hidden;
+        transform: translateY(0);
+      }
+      .btn:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 9px 0 rgba(33,25,20,.16), 0 14px 24px rgba(33,25,20,.12); }
+      .btn:active { transform: translateY(2px) scale(.98); box-shadow: 0 2px 0 rgba(33,25,20,.18); }
+      .btn-outline { box-shadow: 0 4px 0 rgba(184,134,47,.18); }
+      .service-card,.package,.process-card,.metric,.gallery-item,.form-card,.quote,.faq-item {
+        border-radius: 22px;
+        transition: transform .32s var(--play-ease), box-shadow .32s var(--play-ease), border-color .25s ease;
+        transform: translateZ(0);
+      }
+      .service-card,.package,.process-card,.metric,.gallery-item { will-change: transform; }
+      .service-card:hover,.package:hover,.process-card:hover,.metric:hover {
+        transform: translateY(-8px) rotate(-.5deg);
+        box-shadow: 0 22px 45px rgba(50,35,20,.16);
+      }
+      .gallery-item:hover { transform: translateY(-6px) rotate(1deg) scale(1.015); box-shadow: 0 18px 35px rgba(50,35,20,.18); }
+      .service-card img,.gallery-item img,.split-img {
+        transition: transform .65s var(--play-ease), filter .4s ease;
+      }
+      .service-card:hover img,.gallery-item:hover img { transform: scale(1.07) rotate(1deg); filter: saturate(1.08); }
+      .service-card,.gallery-item { overflow: hidden; }
+      .package { border-radius: 26px; }
+      .package.featured { box-shadow: 0 12px 0 rgba(184,134,47,.16), var(--shadow); }
+      .package.featured:hover { transform: translateY(-9px) scale(1.015); }
+      .nav-links a { transition: color .2s ease, transform .2s var(--play-ease); }
+      .nav-links a:hover { transform: translateY(-2px) rotate(-2deg); }
+      .brand-mark,.monogram { transition: transform .35s var(--play-ease); }
+      .brand:hover .brand-mark { transform: rotate(-12deg) scale(1.08); }
+      .hero h1 { animation: jm-pop-in .8s both; }
+      .hero .eyebrow { animation: jm-pop-in .65s .08s both; }
+      .hero p { animation: jm-pop-in .75s .16s both; }
+      .hero .btn { animation: jm-pop-in .75s .24s both; }
+      .hero-note { animation: jm-float 4s ease-in-out infinite; }
+      .section-head .eyebrow::before,.section-head .eyebrow::after {
+        content: "✦"; color: var(--accent); display: inline-block; margin: 0 9px;
+        animation: jm-twinkle 2.4s ease-in-out infinite;
+      }
+      .service-card::after,.package::after {
+        content: "✦"; position: absolute; top: 14px; right: 17px; z-index: 2;
+        color: #e0b85c; font-size: 18px; opacity: 0; transform: scale(.4) rotate(-30deg);
+        transition: opacity .25s ease, transform .3s var(--play-ease); pointer-events: none;
+      }
+      .service-card,.package { position: relative; }
+      .service-card:hover::after,.package:hover::after { opacity: 1; transform: scale(1) rotate(12deg); }
+      .filter { border-radius: 999px; }
+      .filter:hover { transform: translateY(-3px) rotate(-2deg); }
+      .filter.active { box-shadow: 0 4px 0 rgba(33,25,20,.15); }
+      .faq-item { overflow: hidden; }
+      .faq-q:hover { padding-left: 8px; }
+      .faq-a { animation: jm-drop .28s var(--play-ease); }
+      .field input,.field select,.field textarea { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+      .field input:focus,.field select:focus,.field textarea:focus { transform: translateY(-2px); }
+      .toast { border-radius: 16px 16px 16px 5px; animation: jm-toast-in .35s var(--play-ease); }
+      .backtop { border-radius: 18px 18px 6px 18px; box-shadow: 0 5px 0 rgba(33,25,20,.2); }
+      .backtop:hover { transform: translateY(-5px) rotate(-7deg); }
+      .whatsapp { transition: transform .25s var(--play-ease); }
+      .whatsapp:hover { transform: scale(1.12) rotate(8deg); }
+      .jm-reveal { opacity: 0; transform: translateY(22px) scale(.985); transition: opacity .65s ease, transform .65s var(--play-ease); }
+      .jm-reveal.jm-visible { opacity: 1; transform: translateY(0) scale(1); }
+      .jm-ripple {
+        position: absolute; border-radius: 50%; pointer-events: none;
+        background: rgba(255,255,255,.42); transform: scale(0);
+        animation: jm-ripple .55s ease-out forwards;
+      }
+      .jm-spark {
+        position: fixed; z-index: 9999; pointer-events: none; color: #d6ad55;
+        font-size: 15px; animation: jm-sparkle .7s ease-out forwards;
+      }
+      @keyframes jm-pop-in { from { opacity:0; transform:translateY(18px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+      @keyframes jm-float { 0%,100% { transform:translateY(0) rotate(-1deg); } 50% { transform:translateY(-7px) rotate(1deg); } }
+      @keyframes jm-twinkle { 0%,100% { opacity:.55; transform:scale(.85) rotate(0); } 50% { opacity:1; transform:scale(1.18) rotate(18deg); } }
+      @keyframes jm-drop { from { opacity:0; transform:translateY(-7px); } to { opacity:1; transform:translateY(0); } }
+      @keyframes jm-toast-in { from { opacity:0; transform:translate(18px,12px) scale(.94); } to { opacity:1; transform:translate(0) scale(1); } }
+      @keyframes jm-ripple { to { transform:scale(4); opacity:0; } }
+      @keyframes jm-sparkle { 0% { opacity:0; transform:translate(-50%,-50%) scale(.4) rotate(0); } 20% { opacity:1; } 100% { opacity:0; transform:translate(-50%,-90px) scale(1.4) rotate(70deg); } }
+      @media (prefers-reduced-motion: reduce) {
+        .jm-reveal { opacity:1; transform:none; transition:none; }
+        .hero h1,.hero .eyebrow,.hero p,.hero .btn,.hero-note { animation:none; }
+        .jm-spark { display:none; }
+      }
+      [data-theme="dark"] .service-card:hover,[data-theme="dark"] .package:hover,
+      [data-theme="dark"] .process-card:hover,[data-theme="dark"] .metric:hover,
+      [data-theme="dark"] .gallery-item:hover { box-shadow:0 22px 45px rgba(0,0,0,.38); }
+
+    </style>
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"#organization","name":"Jashn Moments","description":"Event planning for Indian weddings, engagements, birthdays, anniversaries and other celebrations.","slogan":"Every Celebration Deserves to Be Extraordinary"},{"@type":"WebSite","@id":"#website","name":"Jashn Moments","inLanguage":"en-IN","publisher":{"@id":"#organization"}}]}</script>
   </head>
   <body>
@@ -3600,5 +3700,92 @@ function App() {
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/*#__PURE__*/React.createElement(App, null));
 </script>
+
+<script>
+/* Small playful interactions layered on top of the existing React site. */
+(() => {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealSelectors = ".section-head,.service-card,.process-card,.package,.metric,.gallery-item,.quote,.form-card,.contact-info,.faq-item";
+  const reveal = (root = document) => {
+    if (reducedMotion) return;
+    root.querySelectorAll(revealSelectors).forEach((el) => {
+      if (el.dataset.jmReveal) return;
+      el.dataset.jmReveal = "1";
+      el.classList.add("jm-reveal");
+      observer.observe(el);
+    });
+  };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("jm-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  const spark = (x, y) => {
+    if (reducedMotion) return;
+    const node = document.createElement("span");
+    node.className = "jm-spark";
+    node.textContent = ["✦", "✧", "•"][Math.floor(Math.random() * 3)];
+    node.style.left = x + "px";
+    node.style.top = y + "px";
+    document.body.appendChild(node);
+    setTimeout(() => node.remove(), 750);
+  };
+
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(".btn, .filter, .icon-btn, .menu-btn, .backtop");
+    if (button && !reducedMotion) {
+      const rect = button.getBoundingClientRect();
+      const ripple = document.createElement("span");
+      ripple.className = "jm-ripple";
+      const size = Math.max(rect.width, rect.height) * 0.55;
+      ripple.style.width = ripple.style.height = size + "px";
+      ripple.style.left = (event.clientX - rect.left - size / 2) + "px";
+      ripple.style.top = (event.clientY - rect.top - size / 2) + "px";
+      button.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+      spark(event.clientX, event.clientY);
+    }
+  });
+
+  let tiltFrame = null;
+  document.addEventListener("pointermove", (event) => {
+    if (reducedMotion || event.pointerType !== "mouse") return;
+    if (tiltFrame) cancelAnimationFrame(tiltFrame);
+    tiltFrame = requestAnimationFrame(() => {
+      const card = event.target.closest(".service-card,.package,.process-card,.metric");
+      document.querySelectorAll(".jm-tilting").forEach((el) => {
+        if (el !== card) { el.classList.remove("jm-tilting"); el.style.transform = ""; }
+      });
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      const x = (event.clientX - r.left) / r.width - .5;
+      const y = (event.clientY - r.top) / r.height - .5;
+      card.classList.add("jm-tilting");
+      card.style.transform = `perspective(850px) rotateX(${-y * 4}deg) rotateY(${x * 5}deg) translateY(-5px)`;
+    });
+  });
+  document.addEventListener("pointerout", (event) => {
+    const card = event.target.closest(".jm-tilting");
+    if (card && !card.contains(event.relatedTarget)) {
+      card.classList.remove("jm-tilting");
+      card.style.transform = "";
+    }
+  });
+
+  reveal();
+  const mutationObserver = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => mutation.addedNodes.forEach((node) => {
+      if (node.nodeType === 1) reveal(node);
+    }));
+  });
+  const root = document.getElementById("root");
+  if (root) mutationObserver.observe(root, { childList: true, subtree: true });
+})();
+</script>
+
   </body>
 </html>
